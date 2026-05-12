@@ -2117,7 +2117,7 @@
           <div class="ds-proj-vbg" id="ds-projVbg"
                style="background:linear-gradient(148deg,#1c1409,#0d0a05)"></div>
           <img class="ds-proj-vimg" id="ds-projVimg"
-               src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=80"
+               src="./1.jpeg"
                alt="Private Villa Interior project image"
                loading="lazy" decoding="async">
           <div class="ds-proj-vshade" aria-hidden="true"></div>
@@ -2182,37 +2182,37 @@ var PROJECTS=[
   {n:'01',title:'Private Villa Interior',cat:'Wohnr\u00e4ume',style:'Modern Luxury',
    desc:'Eine ruhige Villa mit warmen Materialien, klaren Linien und ma\u00dfgeschneiderten Details f\u00fcr ein luxuri\u00f6ses Wohngef\u00fchl.',
    tags:['Villa','Wohnbereich','Ma\u00dfanfertigung'],
-   img:'/imgs/1.jpeg',
+   img:'./1.jpeg',
    bg:'linear-gradient(148deg,#1c1409 0%,#0d0a05 100%)',
    geo:'<rect x="175" y="94" width="150" height="124" fill="none" stroke="rgba(200,163,95,.22)" stroke-width=".9"/><rect x="192" y="108" width="116" height="96" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5"/><circle cx="250" cy="156" r="44" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5" stroke-dasharray="4,6"/>'},
   {n:'02',title:'Fine Dining Restaurant',cat:'Gastronomie',style:'Dark Elegant',
    desc:'Ein atmosph\u00e4risches Restaurantkonzept mit pr\u00e4ziser Lichtf\u00fchrung, edlen Oberfl\u00e4chen und einem klaren G\u00e4stefluss.',
    tags:['Restaurant','Licht','Atmosph\u00e4re'],
-   img:'/imgs/2.PNG',
+   img:'./2.PNG',
    bg:'linear-gradient(148deg,#0a0c18 0%,#060508 100%)',
    geo:'<circle cx="250" cy="156" r="60" fill="none" stroke="rgba(200,163,95,.2)" stroke-width=".9"/><circle cx="250" cy="156" r="42" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5" stroke-dasharray="5,7"/><circle cx="250" cy="156" r="10" fill="rgba(200,163,95,.12)" stroke="rgba(200,163,95,.32)" stroke-width=".8"/>'},
   {n:'03',title:'Boutique Retail Store',cat:'Retail',style:'Premium Commercial',
    desc:'Ein hochwertiger Store, der Markenidentit\u00e4t, Produktpr\u00e4sentation und Kundenerlebnis in einer starken Raumdramaturgie verbindet.',
    tags:['Boutique','Display','Branding'],
-   img:'/imgs/3.jpeg',
+   img:'./3.jpeg',
    bg:'linear-gradient(148deg,#160c08 0%,#0a0705 100%)',
    geo:'<rect x="190" y="106" width="120" height="100" fill="none" stroke="rgba(200,163,95,.2)" stroke-width=".9" transform="rotate(12 250 156)"/><rect x="210" y="126" width="80" height="60" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5" transform="rotate(12 250 156)"/><circle cx="250" cy="156" r="18" fill="none" stroke="rgba(200,163,95,.15)" stroke-width=".6"/>'},
   {n:'04',title:'Luxury Apartment',cat:'Wohnr\u00e4ume',style:'Warm Minimal',
    desc:'Ein elegantes Apartment mit reduzierter Formensprache, warmen Texturen und funktionaler Raumaufteilung.',
    tags:['Apartment','Minimal','Komfort'],
-   img:'/imgs/4.jpeg',
+   img:'./4.jpeg',
    bg:'linear-gradient(148deg,#0e1410 0%,#080a08 100%)',
    geo:'<line x1="175" y1="156" x2="325" y2="156" stroke="rgba(200,163,95,.22)" stroke-width=".9"/><line x1="250" y1="94" x2="250" y2="218" stroke="rgba(200,163,95,.22)" stroke-width=".9"/><rect x="222" y="128" width="56" height="56" fill="none" stroke="rgba(200,163,95,.18)" stroke-width=".7"/>'},
   {n:'05',title:'Caf\u00e9 Concept Design',cat:'Gastronomie',style:'Soft Contemporary',
    desc:'Ein modernes Caf\u00e9-Konzept mit weicher Atmosph\u00e4re, effizienter Sitzplanung und einem einpr\u00e4gsamen visuellen Charakter.',
    tags:['Caf\u00e9','Seating','Identity'],
-   img:'/imgs/5.png',
+   img:'./5.png',
    bg:'linear-gradient(148deg,#150f08 0%,#0b0805 100%)',
    geo:'<circle cx="250" cy="156" r="64" fill="none" stroke="rgba(200,163,95,.18)" stroke-width=".9"/><circle cx="250" cy="156" r="44" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5"/><circle cx="250" cy="156" r="10" fill="rgba(200,163,95,.14)" stroke="rgba(200,163,95,.35)" stroke-width=".7"/>'},
   {n:'06',title:'Executive Office',cat:'Workspace',style:'Corporate Luxury',
    desc:'Ein repr\u00e4sentativer Arbeitsraum mit Fokus auf Produktivit\u00e4t, Eindruck, Akustik und hochwertiger Materialit\u00e4t.',
    tags:['Office','Meeting','Lounge'],
-   img:'/imgs/6.PNG',
+   img:'./6.PNG',
    bg:'linear-gradient(148deg,#080d18 0%,#050609 100%)',
    geo:'<rect x="175" y="94" width="150" height="124" fill="none" stroke="rgba(200,163,95,.2)" stroke-width=".9"/><line x1="225" y1="94" x2="225" y2="218" stroke="rgba(200,163,95,.09)" stroke-width=".4"/><line x1="275" y1="94" x2="275" y2="218" stroke="rgba(200,163,95,.09)" stroke-width=".4"/><line x1="175" y1="136" x2="325" y2="136" stroke="rgba(200,163,95,.09)" stroke-width=".4"/>'}
 ];
@@ -2280,18 +2280,27 @@ function selectProj(idx, cx, cy, autoOnly){
 function applyProject(p){
   document.getElementById('ds-projVbg').style.background=p.bg;
 
-  /* Update real project image when a node/project is selected */
+  /* Update real project image when a node/project is selected.
+     IMPORTANT for GitHub Pages:
+     use relative paths like './1.jpeg' because the files are in the same folder as index.html.
+     Do not use '/imgs/...' unless you really have an imgs folder at the domain root. */
   var imgEl=document.getElementById('ds-projVimg');
   if(imgEl&&p.img){
+    var imgPath=p.img;
     imgEl.classList.add('ds-img-loading');
     var nextImg=new Image();
     nextImg.onload=function(){
-      imgEl.src=p.img;
+      imgEl.src=imgPath;
       imgEl.alt=p.title+' project image';
       requestAnimationFrame(function(){imgEl.classList.remove('ds-img-loading');});
     };
-    nextImg.onerror=function(){imgEl.classList.remove('ds-img-loading');};
-    nextImg.src=p.img;
+    nextImg.onerror=function(){
+      console.warn('Project image failed to load:',imgPath);
+      imgEl.src=imgPath;
+      imgEl.alt=p.title+' project image';
+      requestAnimationFrame(function(){imgEl.classList.remove('ds-img-loading');});
+    };
+    nextImg.src=imgPath;
   }
 
   document.getElementById('ds-projVnum').textContent=p.n;
