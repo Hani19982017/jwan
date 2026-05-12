@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forma Design Studio — Luxuriöses Interior- & Architekturdesign</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --black:   #050505;
+      --gold:    #C9A45C;
+      --goldL:   #E2C07A;
+      --goldD:   rgba(201,164,92,0.28);
+      --white:   #F5F0E8;
+      --muted:   #A1A1AA;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CUSTOM CURSOR ─────────────────────────────────────── */
+    #cDot {
+      position: fixed; width: 7px; height: 7px;
+      background: var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform .15s;
+    }
+    #cRing {
+      position: fixed; width: 36px; height: 36px;
+      border: 1.5px solid rgba(201,164,92,.5); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: width .3s, height .3s, border-color .3s;
+    }
+    body:has(a:hover) #cRing,
+    body:has(button:hover) #cRing { width: 58px; height: 58px; border-color: var(--gold); }
+
+    /* ── NOISE GRAIN ───────────────────────────────────────── */
+    #noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9990; opacity: .02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* ================================================================
+       HEADER
+    ================================================================ */
+    #hdr {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.4rem 3.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent; border-bottom: 1px solid transparent;
+      transition: background .5s, border-color .5s, padding .4s, backdrop-filter .5s;
+    }
+    #hdr.scrolled {
+      background: rgba(5,5,5,.86);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border-color: rgba(201,164,92,.14);
+      padding: .88rem 3.5rem;
+    }
+
+    /* Logo */
+    .logo { display: flex; align-items: center; gap: .78rem; text-decoration: none; }
+    .logo-ring {
+      width: 40px; height: 40px; border: 1.5px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--gold);
+      position: relative;
+    }
+    .logo-ring::after {
+      content: ''; position: absolute; inset: 4px;
+      border-radius: 50%; border: 1px solid rgba(201,164,92,.25);
+    }
+    .logo-name { font-family: 'Syncopate', sans-serif; font-size: .73rem; font-weight: 700; letter-spacing: .15em; color: var(--white); text-transform: uppercase; line-height: 1; }
+    .logo-sub  { font-family: 'Jost', sans-serif; font-size: .57rem; font-weight: 300; letter-spacing: .32em; color: var(--gold); text-transform: uppercase; margin-top: 3px; }
+
+    /* Nav */
+    .nav-lnk {
+      position: relative; font-family: 'Jost', sans-serif; font-size: .68rem; font-weight: 400;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: .2rem 0;
+      transition: color .3s;
+    }
+    .nav-lnk::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width .35s; }
+    .nav-lnk:hover { color: var(--white); }
+    .nav-lnk:hover::after { width: 100%; }
+
+    /* Header CTA */
+    .btn-hdr {
+      font-family: 'Jost', sans-serif; font-size: .61rem; font-weight: 500;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--black);
+      background: var(--gold); padding: .58rem 1.5rem;
+      border: none; cursor: none; position: relative; overflow: hidden; transition: color .35s;
+    }
+    .btn-hdr::before { content: ''; position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+    .btn-hdr:hover::before { transform: scaleX(1); }
+    .btn-hdr span { position: relative; z-index: 1; }
+
+    /* Hamburger */
+    .hbg { display: none; flex-direction: column; gap: 5px; cursor: none; padding: 4px; background: none; border: none; }
+    .hbg span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: transform .35s, opacity .3s, background .3s; }
+    .hbg.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); background: var(--gold); }
+    .hbg.open span:nth-child(2) { opacity: 0; }
+    .hbg.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); background: var(--gold); }
+
+    /* Mobile menu */
+    #mobMenu {
+      position: fixed; inset: 0; z-index: 990;
+      background: rgba(5,5,5,.97); backdrop-filter: blur(30px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem; opacity: 0; transition: opacity .4s;
+    }
+    #mobMenu.open { display: flex; opacity: 1; }
+    .mob-lnk { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 300; color: var(--white); text-decoration: none; letter-spacing: .08em; transition: color .3s; }
+    .mob-lnk:hover { color: var(--gold); }
+
+    /* ================================================================
+       HERO — FULL-BLEED 3D STAGE
+    ================================================================ */
+    #hero {
+      position: relative; width: 100%; min-height: 100vh;
+      overflow: hidden; display: flex; align-items: center;
+    }
+
+    /* Three.js canvas fills entire hero */
+    #stage { position: absolute; inset: 0; z-index: 0; }
+    #stage canvas { display: block; width: 100%!important; height: 100%!important; }
+
+    /* ── DECORATIVE OVERLAY LINES ───────────────────────── */
+    .top-line {
+      position: absolute; top: 0; left: 0; right: 0; height: 1px; z-index: 20;
+      background: linear-gradient(90deg, transparent, var(--gold) 35%, var(--goldL) 65%, transparent);
+      opacity: .55;
+    }
+    .bot-line {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 1px; z-index: 20;
+      background: linear-gradient(90deg, transparent, rgba(201,164,92,.32) 50%, transparent);
+    }
+
+    /* Section corner brackets */
+    .corner { position: absolute; width: 24px; height: 24px; z-index: 15; }
+    .corner-tl { top: 82px; left: 22px; border-top: 1px solid rgba(201,164,92,.4); border-left: 1px solid rgba(201,164,92,.4); }
+    .corner-tr { top: 82px; right: 22px; border-top: 1px solid rgba(201,164,92,.4); border-right: 1px solid rgba(201,164,92,.4); }
+    .corner-bl { bottom: 22px; left: 22px; border-bottom: 1px solid rgba(201,164,92,.4); border-left: 1px solid rgba(201,164,92,.4); }
+    .corner-br { bottom: 22px; right: 22px; border-bottom: 1px solid rgba(201,164,92,.4); border-right: 1px solid rgba(201,164,92,.4); }
+
+    /* Vertical edge label */
+    .v-label {
+      position: absolute; right: 2.8rem; top: 50%; transform: translateY(-50%) rotate(90deg);
+      font-family: 'Jost', sans-serif; font-size: .5rem; font-weight: 300;
+      letter-spacing: .42em; text-transform: uppercase; color: rgba(201,164,92,.38);
+      z-index: 15; white-space: nowrap; pointer-events: none;
+    }
+
+    /* ── UI LAYER (text + cards float above 3D) ─────────── */
+    #ui {
+      position: relative; z-index: 10; width: 100%;
+      min-height: 100vh; display: flex; align-items: center;
+      pointer-events: none;
+    }
+    #ui a, #ui button { pointer-events: auto; }
+
+    /* ── MAIN GLASS CONTENT PANEL ───────────────────────── */
+    .hero-glass {
+      background: rgba(5,4,3,.60);
+      border: 1px solid rgba(201,164,92,.2);
+      backdrop-filter: blur(26px) saturate(130%);
+      -webkit-backdrop-filter: blur(26px) saturate(130%);
+      padding: 3.2rem 3rem 3rem;
+      position: relative;
+      max-width: 600px;
+    }
+    .hero-glass::before, .hero-glass::after { content: ''; position: absolute; width: 18px; height: 18px; }
+    .hero-glass::before { top: -1px; left: -1px; border-top: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
+    .hero-glass::after  { bottom: -1px; right: -1px; border-bottom: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+
+    /* Inner corner accents */
+    .gc-tr, .gc-bl { content: ''; position: absolute; width: 18px; height: 18px; }
+    .gc-tr { top: -1px; right: -1px; border-top: 1.5px solid rgba(201,164,92,.4); border-right: 1.5px solid rgba(201,164,92,.4); }
+    .gc-bl { bottom: -1px; left: -1px; border-bottom: 1.5px solid rgba(201,164,92,.4); border-left: 1.5px solid rgba(201,164,92,.4); }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .7rem; margin-bottom: 1.8rem;
+      opacity: 0; animation: fadeUp .9s ease .4s forwards;
+    }
+    .ebar { width: 32px; height: 1px; background: var(--gold); }
+    .etxt { font-family: 'Jost', sans-serif; font-size: .6rem; font-weight: 400; letter-spacing: .36em; text-transform: uppercase; color: var(--gold); }
+
+    /* Headline */
+    .hl {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4.8vw, 4.8rem);
+      font-weight: 300; line-height: 1.07; color: var(--white);
+      margin-bottom: 1.6rem;
+      opacity: 0; animation: fadeUp 1s ease .6s forwards;
+    }
+    .hl em { font-style: italic; color: var(--gold); }
+
+    /* Sub */
+    .sub-txt {
+      font-family: 'Jost', sans-serif; font-size: clamp(.78rem, 1vw, .91rem);
+      font-weight: 300; line-height: 1.95; color: var(--muted);
+      margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 1s ease .82s forwards;
+    }
+
+    /* CTAs */
+    .ctas { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; margin-bottom: 3rem; opacity: 0; animation: fadeUp 1s ease 1s forwards; }
+    .btn-p {
+      position: relative; display: inline-flex; align-items: center; gap: .65rem;
+      font-family: 'Jost', sans-serif; font-size: .64rem; font-weight: 500;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--black);
+      background: var(--gold); padding: .9rem 2rem; border: none;
+      cursor: none; text-decoration: none; overflow: hidden; transition: color .35s;
+    }
+    .btn-p::before { content: ''; position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+    .btn-p:hover::before { transform: scaleX(1); }
+    .btn-p > * { position: relative; z-index: 1; }
+    .arr { display: inline-block; width: 14px; height: 1px; background: currentColor; position: relative; transition: width .3s; }
+    .arr::after { content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-right: 1px solid currentColor; border-top: 1px solid currentColor; transform: rotate(45deg); }
+    .btn-p:hover .arr { width: 22px; }
+    .btn-s {
+      display: inline-flex; align-items: center; font-family: 'Jost', sans-serif;
+      font-size: .64rem; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--white); text-decoration: none; padding: .9rem 0;
+      border-bottom: 1px solid rgba(201,164,92,.4); transition: color .3s, border-color .3s;
+    }
+    .btn-s:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* Trust bar */
+    .trust { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 1s ease 1.2s forwards; }
+    .t-n { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--gold); line-height: 1; }
+    .t-l { font-family: 'Jost', sans-serif; font-size: .56rem; font-weight: 300; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+    .t-d { width: 1px; height: 34px; background: rgba(201,164,92,.2); }
+
+    /* ── FLOATING STAT CARDS (scattered across full section) */
+    .scard {
+      position: absolute; z-index: 15;
+      background: rgba(8,7,5,.72);
+      border: 1px solid rgba(201,164,92,.2);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      padding: .9rem 1.15rem;
+      pointer-events: auto;
+      transition: border-color .3s, transform .3s;
+    }
+    .scard:hover { border-color: rgba(201,164,92,.5); }
+    .scard::before, .scard::after { content: ''; position: absolute; width: 9px; height: 9px; }
+    .scard::before { top: -1px; left: -1px; border-top: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
+    .scard::after  { bottom: -1px; right: -1px; border-bottom: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+
+    .sc-ico { width: 24px; height: 24px; border: 1px solid rgba(201,164,92,.35); display: flex; align-items: center; justify-content: center; margin-bottom: .45rem; }
+    .sc-ico svg { width: 12px; height: 12px; stroke: var(--gold); fill: none; stroke-width: 1.6; }
+    .sc-t { font-family: 'Jost', sans-serif; font-size: .59rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--white); display: block; margin-bottom: .18rem; }
+    .sc-s { font-family: 'Jost', sans-serif; font-size: .52rem; font-weight: 300; letter-spacing: .1em; color: var(--gold); text-transform: uppercase; }
+    .sc-bar { margin-top: .5rem; height: 1px; background: rgba(201,164,92,.1); position: relative; }
+    .sc-fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--gold); }
+
+    /* Card positions */
+    .sc1 { top: 18%; right: 8%;   width: 152px; animation: fltB 5.5s ease-in-out 1.6s infinite; opacity: 0; animation-fill-mode: both; }
+    .sc2 { top: 56%; right: 3.5%; width: 148px; animation: fltA 6.5s ease-in-out 1.9s infinite; opacity: 0; animation-fill-mode: both; }
+    .sc3 { bottom: 20%; right: 22%;width: 150px; animation: fltB 7s   ease-in-out 2.2s infinite; opacity: 0; animation-fill-mode: both; }
+    .sc4 { bottom: 24%; left: 52%; width: 146px; animation: fltA 5.2s ease-in-out 2.4s infinite; opacity: 0; animation-fill-mode: both; }
+
+    @keyframes fltA { 0%{opacity:0;transform:translateY(14px)} 8%{opacity:1} 50%{transform:translateY(-8px)} 100%{opacity:1;transform:translateY(14px)} }
+    @keyframes fltB { 0%{opacity:0;transform:translateY(-12px)} 8%{opacity:1} 50%{transform:translateY(10px)} 100%{opacity:1;transform:translateY(-12px)} }
+
+    /* ── SCROLL INDICATOR ─────────────────────────────────── */
+    .scroll-ind {
+      position: absolute; bottom: 2.4rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .45rem;
+      z-index: 20; opacity: 0; animation: fadeUp 1s ease 2.2s forwards;
+    }
+    .scroll-lbl { font-family: 'Jost', sans-serif; font-size: .5rem; font-weight: 300; letter-spacing: .3em; text-transform: uppercase; color: rgba(201,164,92,.55); writing-mode: vertical-lr; }
+    .scroll-bar { width: 1px; height: 46px; background: linear-gradient(to bottom, var(--gold), transparent); animation: spulse 2s ease-in-out infinite; }
+    @keyframes spulse { 0%,100%{transform:scaleY(1);opacity:.6} 50%{transform:scaleY(1.3);opacity:1} }
+
+    /* ── GLOBAL KEYFRAMES ─────────────────────────────────── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ================================================================
+       RESPONSIVE
+    ================================================================ */
+    @media (max-width: 1024px) {
+      #hdr { padding: 1.2rem 2rem; }
+      #hdr.scrolled { padding: .8rem 2rem; }
+      .nav-desk { display: none !important; }
+      .hbg { display: flex; }
+      .v-label { display: none; }
+    }
+    @media (max-width: 768px) {
+      .hero-glass { padding: 2.2rem 1.8rem 2rem; max-width: 100%; }
+      .sc3, .sc4 { display: none; }
+      .sc1 { right: 2%; top: 12%; width: 135px; }
+      .sc2 { right: 1%; top: 56%; width: 135px; }
+    }
+    @media (max-width: 480px) {
+      .ctas { flex-direction: column; align-items: flex-start; }
+      .sc1, .sc2 { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cDot"></div>
+  <div id="cRing"></div>
+  <div id="noise" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header id="hdr" role="banner">
+
+    <a href="#" class="logo" aria-label="Forma Design Studio">
+      <div class="logo-ring" aria-hidden="true">F</div>
+      <div>
+        <div class="logo-name">Forma</div>
+        <div class="logo-sub">Designstudio</div>
+      </div>
+    </a>
+
+    <nav class="nav-desk flex items-center gap-9" aria-label="Hauptnavigation">
+      <a href="#" class="nav-lnk">Startseite</a>
+      <a href="#" class="nav-lnk">Projekte</a>
+      <a href="#" class="nav-lnk">Leistungen</a>
+      <a href="#" class="nav-lnk">Prozess</a>
+      <a href="#" class="nav-lnk">Über uns</a>
+      <a href="#" class="nav-lnk">Kontakt</a>
+    </nav>
+
+    <button class="btn-hdr hidden lg:block" aria-label="Beratung buchen">
+      <span>Beratung buchen</span>
+    </button>
+
+    <button class="hbg" id="hbgBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </header>
+
+  <!-- Mobile menu -->
+  <nav id="mobMenu" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <a href="#" class="mob-lnk" tabindex="-1">Startseite</a>
+    <a href="#" class="mob-lnk" tabindex="-1">Projekte</a>
+    <a href="#" class="mob-lnk" tabindex="-1">Leistungen</a>
+    <a href="#" class="mob-lnk" tabindex="-1">Prozess</a>
+    <a href="#" class="mob-lnk" tabindex="-1">Über uns</a>
+    <a href="#" class="mob-lnk" tabindex="-1">Kontakt</a>
+    <button class="btn-hdr mt-6" aria-label="Beratung buchen"><span>Beratung buchen</span></button>
+  </nav>
+
+  <!-- ============================================================
+       HERO — full-bleed 3D background
+  ============================================================ -->
+  <section id="hero" aria-label="Forma Design Studio Hero-Bereich">
+
+    <!-- Three.js fills this -->
+    <div id="stage" aria-hidden="true"></div>
+
+    <!-- Edge decoration -->
+    <div class="top-line" aria-hidden="true"></div>
+    <div class="bot-line" aria-hidden="true"></div>
+    <div class="corner corner-tl" aria-hidden="true"></div>
+    <div class="corner corner-tr" aria-hidden="true"></div>
+    <div class="corner corner-bl" aria-hidden="true"></div>
+    <div class="corner corner-br" aria-hidden="true"></div>
+    <div class="v-label" aria-hidden="true">Luxus · Architektur · Interior · Design</div>
+
+    <!-- UI layer floats over 3D -->
+    <div id="ui">
+      <div class="w-full max-w-7xl mx-auto px-6 lg:px-16 pt-28 pb-20 lg:py-0 lg:min-h-screen flex items-center">
+
+        <div class="hero-glass">
+          <!-- Extra corner accents -->
+          <span class="gc-tr" aria-hidden="true"></span>
+          <span class="gc-bl" aria-hidden="true"></span>
+
+          <div class="eyebrow">
+            <span class="ebar" aria-hidden="true"></span>
+            <span class="etxt">Luxuriöses Interior- &amp; Architekturstudio</span>
+          </div>
+
+          <h1 class="hl">
+            Wir verwandeln<br/>
+            Räume in<br/>
+            <em>lebendige Kunst</em>
+          </h1>
+
+          <p class="sub-txt">
+            Luxuriöse Interior- und Architekturdesign-Lösungen für Wohnräume, Restaurants, Cafés, Retail-Flächen und Gewerberäume — vom Konzept bis zur makellosen Umsetzung.
+          </p>
+
+          <div class="ctas">
+            <a href="#" class="btn-p" aria-label="Projekt starten">
+              <span>Projekt starten</span>
+              <span class="arr" aria-hidden="true"></span>
+            </a>
+            <a href="#" class="btn-s" aria-label="Portfolio ansehen">Portfolio ansehen</a>
+          </div>
+
+          <div class="trust" aria-label="Studio-Referenzen">
+            <div>
+              <div class="t-n">120<span style="color:rgba(201,164,92,.55);font-size:.85rem">+</span></div>
+              <div class="t-l">Abgeschlossene Projekte</div>
+            </div>
+            <div class="t-d" aria-hidden="true"></div>
+            <div>
+              <div class="t-n" style="font-size:.95rem;padding-top:4px">Privat &amp; Gewerbe</div>
+              <div class="t-l">Privat &amp; Gewerbe</div>
+            </div>
+            <div class="t-d" aria-hidden="true"></div>
+            <div>
+              <div class="t-n" style="font-size:.9rem;padding-top:5px">360°</div>
+              <div class="t-l">Konzept bis Umsetzung</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Floating cards scattered across scene -->
+    <div class="scard sc1">
+      <div class="sc-ico"><svg viewBox="0 0 24 24"><polyline points="21 16 21 8 12 3 3 8 3 16 12 21 21 16"/><line x1="3.27" y1="6.96" x2="12" y2="12.01"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+      <span class="sc-t">3D-Visualisierung</span>
+      <span class="sc-s">Rendering · Rundgang</span>
+      <div class="sc-bar"><div class="sc-fill" style="width:82%"></div></div>
+    </div>
+
+    <div class="scard sc2">
+      <div class="sc-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+      <span class="sc-t">Interior-Konzept</span>
+      <span class="sc-s">Stimmung · Materialien</span>
+      <div class="sc-bar"><div class="sc-fill" style="width:65%"></div></div>
+    </div>
+
+    <div class="scard sc3">
+      <div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+      <span class="sc-t">Restaurant-Design</span>
+      <span class="sc-s">Ambiente · Raumfluss</span>
+      <div class="sc-bar"><div class="sc-fill" style="width:91%"></div></div>
+    </div>
+
+    <div class="scard sc4">
+      <div class="sc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <span class="sc-t">Shop-Interiors</span>
+      <span class="sc-s">Retail · Gewerbe</span>
+      <div class="sc-bar"><div class="sc-fill" style="width:74%"></div></div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-ind" aria-label="Zum Entdecken scrollen">
+      <span class="scroll-lbl">Scrollen</span>
+      <div class="scroll-bar"></div>
+    </div>
+
+  </section>
+<!-- ============================================================
+  FORMA DESIGN STUDIO — Section 02: Services
+  CINEMATIC EDITION — Door-open + 3D spin-roll card reveal
+  FIX: CSS transitions (not keyframes) for reliable card fly-in
+  Prefix: ds-svc-
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+.ds-svc-sect *,.ds-svc-sect *::before,.ds-svc-sect *::after{box-sizing:border-box;margin:0;padding:0}
+.ds-svc-sect{position:relative;background:#050505;overflow:hidden;padding:130px 0 150px;font-family:'Jost',sans-serif}
+.ds-svc-sect::before,.ds-svc-sect::after{content:'';position:absolute;left:0;right:0;height:1px;z-index:4;background:linear-gradient(90deg,transparent,rgba(201,164,92,.28) 25%,rgba(201,164,92,.6) 50%,rgba(201,164,92,.28) 75%,transparent)}
+.ds-svc-sect::before{top:0}.ds-svc-sect::after{bottom:0}
+.ds-svc-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ds-svc-xcvs{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.ds-svc-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.055) 0%,transparent 68%);transform:translate(-50%,-50%);pointer-events:none;z-index:1;opacity:0;transition:opacity .45s}
+.ds-svc-inner{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:0 48px}
+
+/* CINEMA OVERLAY */
+.ds-svc-cin{position:absolute;inset:0;z-index:50;overflow:hidden;pointer-events:none}
+.ds-svc-lb{position:absolute;left:0;right:0;height:68px;background:#000;z-index:4;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+.ds-svc-lb-t{top:0}.ds-svc-lb-b{bottom:0}
+.ds-svc-lb-t.ds-open{transform:translateY(-100%)}.ds-svc-lb-b.ds-open{transform:translateY(100%)}
+.ds-svc-door{position:absolute;top:0;bottom:0;width:50%;z-index:2;will-change:transform;transition:transform 1.45s cubic-bezier(.86,0,.07,1);background:repeating-linear-gradient(0deg,transparent,transparent 87px,rgba(201,164,92,.022) 87px,rgba(201,164,92,.022) 88px),repeating-linear-gradient(90deg,transparent,transparent 87px,rgba(201,164,92,.022) 87px,rgba(201,164,92,.022) 88px),linear-gradient(160deg,#0a0906,#050504 60%,#080806)}
+.ds-svc-door-l{left:0}.ds-svc-door-r{right:0}
+.ds-svc-door-l::before{content:'FORMA';position:absolute;bottom:18%;right:10%;font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:300;letter-spacing:.65em;color:rgba(201,164,92,.055);white-space:nowrap;text-transform:uppercase;user-select:none}
+.ds-svc-door-l::after{content:'';position:absolute;bottom:10%;left:7%;width:44px;height:44px;border-bottom:1px solid rgba(201,164,92,.22);border-left:1px solid rgba(201,164,92,.22)}
+.ds-svc-door-r::before{content:'LEISTUNGEN';position:absolute;top:22%;left:10%;font-family:'Jost',sans-serif;font-size:clamp(.9rem,2.5vw,1.7rem);font-weight:200;letter-spacing:.7em;color:rgba(201,164,92,.04);white-space:nowrap;text-transform:uppercase;user-select:none}
+.ds-svc-door-r::after{content:'';position:absolute;top:10%;right:7%;width:44px;height:44px;border-top:1px solid rgba(201,164,92,.22);border-right:1px solid rgba(201,164,92,.22)}
+.ds-svc-door-l.ds-open{transform:translateX(-101%)}.ds-svc-door-r.ds-open{transform:translateX(101%)}
+.ds-svc-seam{position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:2px;z-index:3;background:linear-gradient(to bottom,transparent 0%,rgba(201,164,92,.55) 20%,rgba(201,164,92,1) 50%,rgba(201,164,92,.55) 80%,transparent 100%);transition:opacity .5s,filter .35s,box-shadow .35s}
+.ds-svc-seam.ds-flare{filter:brightness(4) blur(1.5px);box-shadow:0 0 30px 12px rgba(201,164,92,.85)}
+.ds-svc-seam.ds-gone{opacity:0}
+.ds-svc-flash{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(201,164,92,.5) 0%,rgba(201,164,92,.15) 38%,transparent 68%);opacity:0;pointer-events:none;transition:opacity .28s}
+.ds-svc-flash.ds-show{opacity:1}
+
+/* HEADER CINEMA REVEAL */
+.ds-svc-cin-el{opacity:0;transform:translateY(22px);transition:opacity .78s ease var(--cd,0s),transform .78s ease var(--cd,0s)}
+.ds-svc-cin-el.ds-svc-show{opacity:1;transform:translateY(0)}
+
+/* HEADER */
+.ds-svc-hd{text-align:center;margin-bottom:88px}
+.ds-svc-ey{display:inline-flex;align-items:center;gap:13px;margin-bottom:30px}
+.ds-svc-ey-bar{display:block;width:30px;height:1px;background:#C9A45C}
+.ds-svc-ey-txt{font-size:10px;font-weight:400;letter-spacing:.38em;text-transform:uppercase;color:#C9A45C}
+.ds-svc-ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,4.8vw,4.2rem);font-weight:300;line-height:1.1;margin:0 0 24px}
+.ds-svc-tw{color:#F5F0E8;display:block}.ds-svc-tg{color:#C9A45C;font-style:italic;display:block}
+.ds-svc-sub{font-size:clamp(.8rem,1.05vw,.94rem);font-weight:300;line-height:1.92;color:#5e5e5e;max-width:600px;margin:0 auto}
+
+/* GRID */
+.ds-svc-wrap{overflow:hidden}
+.ds-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* CARD */
+.ds-svc-card{position:relative;background:linear-gradient(148deg,rgba(17,15,10,.97),rgba(10,9,7,1));border:1px solid rgba(201,164,92,.13);padding:46px 38px 44px;cursor:pointer;transform-style:preserve-3d;overflow:hidden;outline:none;-webkit-tap-highlight-color:transparent}
+/* card transition for hover states only (NOT for initial fly-in — that uses inline transition) */
+.ds-svc-card.ds-svc-settled{transition:border-color .4s,box-shadow .4s,background .4s}
+.ds-svc-card::before,.ds-svc-card::after{content:'';position:absolute;width:15px;height:15px;transition:border-color .4s}
+.ds-svc-card::before{top:-1px;right:-1px;border-top:1.5px solid rgba(201,164,92,.22);border-right:1.5px solid rgba(201,164,92,.22)}
+.ds-svc-card::after{bottom:-1px;left:-1px;border-bottom:1.5px solid rgba(201,164,92,.22);border-left:1.5px solid rgba(201,164,92,.22)}
+.ds-svc-card:hover{border-color:rgba(201,164,92,.48);background:linear-gradient(148deg,rgba(24,21,14,.99),rgba(14,12,8,1));box-shadow:inset 0 0 0 1px rgba(201,164,92,.06),0 0 50px rgba(201,164,92,.07),0 28px 70px rgba(0,0,0,.6)}
+.ds-svc-card:hover::before,.ds-svc-card:hover::after{border-color:rgba(201,164,92,.8)}
+.ds-svc-card:focus-visible{border-color:rgba(201,164,92,.55);box-shadow:0 0 0 2px rgba(201,164,92,.25)}
+.ds-svc-shine{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.068),transparent 65%);transform:translate(-50%,-50%);pointer-events:none;z-index:0;opacity:0;transition:opacity .4s}
+.ds-svc-cbody{position:relative;z-index:1}
+.ds-svc-ctop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:30px}
+.ds-svc-cnum{font-size:10.5px;font-weight:500;letter-spacing:.3em;color:#C9A45C;opacity:.84}
+.ds-svc-ccat{font-size:8.5px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:#444}
+.ds-svc-ctitle{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,2.5vw,2.1rem);font-weight:400;line-height:1.2;color:#F5F0E8;margin:0 0 20px;transition:color .35s}
+.ds-svc-card:hover .ds-svc-ctitle{color:#fff}
+.ds-svc-cdesc{font-size:12.5px;font-weight:300;line-height:1.8;color:#636363;margin:0 0 26px;transition:color .35s}
+.ds-svc-card:hover .ds-svc-cdesc{color:#757575}
+.ds-svc-rule{width:100%;height:1px;margin-bottom:22px;background:linear-gradient(90deg,rgba(201,164,92,.4),rgba(201,164,92,.06) 65%,transparent)}
+.ds-svc-list{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ds-svc-li{display:flex;align-items:center;gap:13px;font-size:11px;font-weight:300;letter-spacing:.08em;color:#787878;transition:color .35s}
+.ds-svc-li::before{content:'';display:block;flex-shrink:0;width:18px;height:1px;background:#C9A45C;opacity:.55;transition:width .35s,opacity .35s}
+.ds-svc-card:hover .ds-svc-li{color:#909090}
+.ds-svc-card:hover .ds-svc-li::before{width:24px;opacity:.85}
+
+/* MOBILE */
+.ds-svc-mob{display:none;align-items:center;justify-content:center;gap:18px;margin-top:30px;padding:0 24px}
+.ds-svc-arr{width:46px;height:46px;border:1px solid rgba(201,164,92,.28);background:rgba(14,13,10,.88);color:#C9A45C;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:border-color .3s,background .3s;outline:none}
+.ds-svc-arr:hover{border-color:rgba(201,164,92,.7);background:rgba(201,164,92,.08)}
+.ds-svc-arr:focus-visible{box-shadow:0 0 0 2px rgba(201,164,92,.35)}
+.ds-svc-arr svg{width:20px;height:20px;stroke-linecap:round;stroke-linejoin:round}
+.ds-svc-dots{display:flex;gap:8px;align-items:center}
+.ds-svc-dot{width:7px;height:7px;border-radius:50%;background:rgba(201,164,92,.22);border:none;cursor:pointer;padding:0;transition:background .32s,transform .32s;outline:none}
+.ds-svc-dot.on{background:#C9A45C;transform:scale(1.42)}
+.ds-svc-dot:focus-visible{box-shadow:0 0 0 2px rgba(201,164,92,.5)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.ds-svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){.ds-svc-inner{padding:0 32px}}
+@media(max-width:767px){
+  .ds-svc-sect{padding:80px 0 96px}
+  .ds-svc-inner{padding:0}
+  .ds-svc-hd{padding:0 24px;margin-bottom:52px}
+  .ds-svc-wrap{overflow:hidden}
+  .ds-svc-grid{display:flex;flex-wrap:nowrap;overflow-x:scroll;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;gap:0}
+  .ds-svc-grid::-webkit-scrollbar{display:none}
+  .ds-svc-card{flex:0 0 calc(100vw - 40px);min-width:0;scroll-snap-align:start;margin-left:20px}
+  .ds-svc-card:last-child{margin-right:20px}
+  .ds-svc-mob{display:flex}
+}
+@media(prefers-reduced-motion:reduce){
+  .ds-svc-cin-el{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+<!-- ============================================================
+  FORMA DESIGN STUDIO — Section 03: Design Process
+  Scoped prefix: ds-proc-
+  No external JS libraries — pure HTML/CSS/JS
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   RESET
+================================================================ */
+.ds-proc-sect *,
+.ds-proc-sect *::before,
+.ds-proc-sect *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ================================================================
+   SECTION
+================================================================ */
+.ds-proc-sect {
+  position: relative;
+  background: #050505;
+  overflow: hidden;
+  padding: 130px 0 155px;
+  font-family: 'Jost', sans-serif;
+}
+.ds-proc-sect::before,
+.ds-proc-sect::after {
+  content: '';
+  position: absolute; left: 0; right: 0; height: 1px; z-index: 3;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(200,163,95,.28) 25%,
+    rgba(200,163,95,.58) 50%,
+    rgba(200,163,95,.28) 75%, transparent 100%);
+}
+.ds-proc-sect::before { top: 0; }
+.ds-proc-sect::after  { bottom: 0; }
+
+/* ── Canvases ─────────────────────────────────────────────── */
+.ds-proc-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+.ds-proc-xcvs {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999;
+}
+
+/* ── Mouse glow ───────────────────────────────────────────── */
+.ds-proc-glow {
+  position: absolute;
+  width: 640px; height: 640px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,163,95,.04) 0%, transparent 68%);
+  transform: translate(-50%,-50%);
+  pointer-events: none; z-index: 1;
+  opacity: 0; transition: opacity .5s;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.ds-proc-inner {
+  position: relative; z-index: 2;
+  max-width: 1380px; margin: 0 auto; padding: 0 52px;
+}
+
+/* ================================================================
+   SCROLL REVEAL
+================================================================ */
+.ds-proc-rv {
+  opacity: 0; transform: translateY(28px);
+  transition:
+    opacity  .92s cubic-bezier(.16,1,.3,1) var(--d,0s),
+    transform .92s cubic-bezier(.16,1,.3,1) var(--d,0s);
+}
+.ds-proc-rv.ds-proc-vis { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .ds-proc-rv { opacity:1!important; transform:none!important; transition:none!important; }
+  .ds-proc-sp1,.ds-proc-sp2,.ds-proc-sp3 { animation:none!important; }
+  .ds-proc-pulse { animation:none!important; }
+}
+
+/* ================================================================
+   HEADER
+================================================================ */
+.ds-proc-hd {
+  text-align: center; margin-bottom: 100px;
+}
+.ds-proc-ey {
+  display: inline-flex; align-items: center; gap: 13px; margin-bottom: 32px;
+}
+.ds-proc-eybar { display:block; width:30px; height:1px; background:#C8A35F; }
+.ds-proc-eytxt {
+  font-size: 10px; font-weight: 400;
+  letter-spacing: .38em; text-transform: uppercase; color: #C8A35F;
+}
+.ds-proc-ttl {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.3rem,4.8vw,4.2rem);
+  font-weight: 300; line-height: 1.1; margin: 0 0 26px;
+}
+.ds-proc-tw { color: #F5F0E8; display: block; }
+.ds-proc-tg { color: #C8A35F; font-style: italic; display: block; }
+.ds-proc-sub {
+  font-size: clamp(.8rem,1.05vw,.94rem);
+  font-weight: 300; line-height: 1.92; color: #5a5a5a;
+  max-width: 600px; margin: 0 auto;
+}
+
+/* ================================================================
+   STAGE LAYOUT (compass + steps)
+================================================================ */
+.ds-proc-stage {
+  display: flex; gap: 72px; align-items: flex-start;
+}
+
+/* ================================================================
+   LEFT: COMPASS DIAL
+================================================================ */
+.ds-proc-cmp-wrap {
+  width: 360px; flex-shrink: 0;
+  position: sticky; top: 96px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.ds-proc-cmp-svg {
+  width: 100%; max-width: 360px; height: auto;
+  display: block;
+  filter: drop-shadow(0 0 40px rgba(200,163,95,.1));
+}
+
+/* Compass animation groups — CSS drives rotation */
+.ds-proc-sp1 {
+  transform-origin: 200px 200px;
+  animation: ds-proc-cw 75s linear infinite;
+}
+.ds-proc-sp2 {
+  transform-origin: 200px 200px;
+  animation: ds-proc-cw 26s linear infinite;
+}
+.ds-proc-sp3 {
+  transform-origin: 200px 200px;
+  animation: ds-proc-ccw 42s linear infinite;
+}
+/* Slow inner ring */
+.ds-proc-sp4 {
+  transform-origin: 200px 200px;
+  animation: ds-proc-cw 120s linear infinite;
+}
+.ds-proc-pulse {
+  transform-origin: 200px 200px;
+  animation: ds-proc-cpulse 3.4s ease-in-out infinite;
+}
+
+@keyframes ds-proc-cw  { to { transform: rotate( 360deg); } }
+@keyframes ds-proc-ccw { to { transform: rotate(-360deg); } }
+@keyframes ds-proc-cpulse {
+  0%,100% { r: 10; opacity: .28; }
+  50%      { r: 20; opacity: .06; }
+}
+
+/* Small tag below compass */
+.ds-proc-cmp-foot {
+  margin-top: 24px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.ds-proc-cmp-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.2rem; font-weight: 300;
+  color: #C8A35F; opacity: .28; line-height: 1;
+}
+.ds-proc-cmp-lbl {
+  font-size: 9px; letter-spacing: .38em; text-transform: uppercase; color: #444;
+}
+.ds-proc-cmp-rule {
+  width: 40px; height: 1px; background: rgba(200,163,95,.2); margin-top: 8px;
+}
+
+/* ================================================================
+   RIGHT: STEPS COLUMN
+================================================================ */
+.ds-proc-rhs {
+  flex: 1; position: relative; min-width: 0;
+}
+
+/* ── Vertical timeline line ───────────────────────────────── */
+.ds-proc-vtl {
+  position: absolute;
+  left: 22px; top: 30px; bottom: 30px;
+  width: 1px; pointer-events: none; z-index: 0;
+}
+.ds-proc-vtl-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    transparent, rgba(200,163,95,.1) 8%,
+    rgba(200,163,95,.1) 92%, transparent);
+}
+/* Drawn line — height animated by JS on scroll */
+.ds-proc-vtl-fg {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 0;
+  background: linear-gradient(to bottom,
+    rgba(200,163,95,.95), rgba(200,163,95,.45));
+  transition: height 2.2s cubic-bezier(.16,1,.3,1);
+}
+/* Moving marker dot */
+.ds-proc-vtl-mk {
+  position: absolute; left: 50%;
+  transform: translateX(-50%);
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #C8A35F;
+  box-shadow: 0 0 16px rgba(200,163,95,.9), 0 0 32px rgba(200,163,95,.3);
+  top: 0;
+}
+/* Measurement ticks along the line */
+.ds-proc-vtl-tick {
+  position: absolute;
+  left: 0; width: 6px; height: 1px;
+  background: rgba(200,163,95,.25);
+  transform: translateX(-5px);
+}
+
+/* ── Steps list ───────────────────────────────────────────── */
+.ds-proc-steps {
+  padding-left: 56px;
+  display: flex; flex-direction: column; gap: 22px;
+  position: relative; z-index: 1;
+}
+
+/* Single step wrapper */
+.ds-proc-step { position: relative; }
+
+/* Node circle on the timeline */
+.ds-proc-step::before {
+  content: '';
+  position: absolute;
+  left: -40px; top: 26px;
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.5px solid rgba(200,163,95,.35);
+  background: #050505; z-index: 2;
+  transition: border-color .38s, box-shadow .38s;
+}
+/* Inner dot */
+.ds-proc-step::after {
+  content: '';
+  position: absolute;
+  left: -36px; top: 30px;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(200,163,95,.2); z-index: 3;
+  transition: background .38s;
+}
+.ds-proc-step:hover::before,
+.ds-proc-step:focus-within::before {
+  border-color: #C8A35F;
+  box-shadow: 0 0 14px rgba(200,163,95,.55), 0 0 28px rgba(200,163,95,.18);
+}
+.ds-proc-step:hover::after,
+.ds-proc-step:focus-within::after {
+  background: #C8A35F;
+}
+
+/* ── Step card ────────────────────────────────────────────── */
+.ds-proc-card {
+  position: relative;
+  background: linear-gradient(148deg, rgba(18,15,10,.97) 0%, rgba(11,9,7,1) 100%);
+  border: 1px solid rgba(200,163,95,.11);
+  padding: 36px 34px 32px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: border-color .4s, box-shadow .4s, background .4s;
+  overflow: hidden;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Corner brackets */
+.ds-proc-card::before, .ds-proc-card::after {
+  content: '';
+  position: absolute; width: 14px; height: 14px;
+  transition: border-color .4s;
+}
+.ds-proc-card::before {
+  top:-1px; right:-1px;
+  border-top:1.5px solid rgba(200,163,95,.2);
+  border-right:1.5px solid rgba(200,163,95,.2);
+}
+.ds-proc-card::after {
+  bottom:-1px; left:-1px;
+  border-bottom:1.5px solid rgba(200,163,95,.2);
+  border-left:1.5px solid rgba(200,163,95,.2);
+}
+.ds-proc-card:hover {
+  border-color: rgba(200,163,95,.44);
+  background: linear-gradient(148deg, rgba(26,22,14,.99) 0%, rgba(15,12,8,1) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(200,163,95,.05),
+    0 0 50px rgba(200,163,95,.06),
+    0 22px 60px rgba(0,0,0,.65);
+}
+.ds-proc-card:hover::before, .ds-proc-card:hover::after {
+  border-color: rgba(200,163,95,.78);
+}
+.ds-proc-card:focus-visible {
+  border-color: rgba(200,163,95,.55);
+  box-shadow: 0 0 0 2px rgba(200,163,95,.22);
+}
+
+/* Card shine (follows mouse, set by JS) */
+.ds-proc-shine {
+  position: absolute; width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,163,95,.065) 0%, transparent 65%);
+  transform: translate(-50%,-50%);
+  pointer-events: none; z-index: 0;
+  opacity: 0; transition: opacity .4s;
+}
+
+.ds-proc-cbody { position: relative; z-index: 1; }
+
+/* Card header row */
+.ds-proc-ctop {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 12px;
+}
+.ds-proc-cnum {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .3em; color: #C8A35F; opacity: .82;
+}
+.ds-proc-ccat {
+  font-size: 8.5px; font-weight: 400;
+  letter-spacing: .32em; text-transform: uppercase; color: #3e3e3e;
+}
+.ds-proc-ctitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.55rem,2.2vw,1.95rem);
+  font-weight: 400; line-height: 1.2;
+  color: #F5F0E8; margin: 0 0 14px;
+  transition: color .32s;
+}
+.ds-proc-card:hover .ds-proc-ctitle { color: #fff; }
+.ds-proc-cdesc {
+  font-size: 12.5px; font-weight: 300;
+  line-height: 1.8; color: #545454; margin: 0 0 20px;
+  transition: color .32s;
+}
+.ds-proc-card:hover .ds-proc-cdesc { color: #6e6e6e; }
+.ds-proc-rule {
+  width: 100%; height: 1px; margin-bottom: 16px;
+  background: linear-gradient(90deg, rgba(200,163,95,.38), rgba(200,163,95,.06) 65%, transparent);
+}
+/* Tags + coordinates row */
+.ds-proc-cfoot {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+}
+.ds-proc-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.ds-proc-tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid rgba(200,163,95,.17);
+  font-size: 9px; font-weight: 400;
+  letter-spacing: .13em; text-transform: uppercase; color: #757270;
+  transition: border-color .32s, color .32s; white-space: nowrap;
+}
+.ds-proc-card:hover .ds-proc-tag {
+  border-color: rgba(200,163,95,.38); color: #C8A35F;
+}
+/* Blueprint coordinate annotation */
+.ds-proc-coord {
+  font-size: 8px; font-weight: 300;
+  letter-spacing: .12em; color: rgba(200,163,95,.18);
+  white-space: nowrap; flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  transition: color .32s;
+}
+.ds-proc-card:hover .ds-proc-coord { color: rgba(200,163,95,.35); }
+
+/* ================================================================
+   MOBILE CONTROLS
+================================================================ */
+.ds-proc-mob {
+  display: none;
+  align-items: center; justify-content: center;
+  gap: 18px; margin-top: 28px;
+}
+.ds-proc-arr {
+  width: 46px; height: 46px;
+  border: 1px solid rgba(200,163,95,.28);
+  background: rgba(14,13,10,.88);
+  color: #C8A35F;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+  transition: border-color .3s, background .3s; outline: none;
+}
+.ds-proc-arr:hover  { border-color: rgba(200,163,95,.7); background: rgba(200,163,95,.08); }
+.ds-proc-arr:focus-visible { box-shadow: 0 0 0 2px rgba(200,163,95,.35); }
+.ds-proc-arr svg { width: 20px; height: 20px; stroke-linecap:round; stroke-linejoin:round; }
+.ds-proc-dots { display: flex; gap: 8px; align-items: center; }
+.ds-proc-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(200,163,95,.22); border: none;
+  cursor: pointer; padding: 0;
+  transition: background .32s, transform .32s; outline: none;
+}
+.ds-proc-dot.on { background: #C8A35F; transform: scale(1.42); }
+.ds-proc-dot:focus-visible { box-shadow: 0 0 0 2px rgba(200,163,95,.5); }
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media (max-width: 1200px) {
+  .ds-proc-cmp-wrap { width: 300px; }
+  .ds-proc-stage    { gap: 52px; }
+}
+
+@media (max-width: 1024px) {
+  .ds-proc-inner  { padding: 0 32px; }
+  .ds-proc-stage  { flex-direction: column; align-items: center; gap: 60px; }
+  .ds-proc-cmp-wrap {
+    position: static; width: 240px;
+  }
+  .ds-proc-rhs    { width: 100%; }
+  /* 2-column grid on tablet */
+  .ds-proc-vtl    { display: none; }
+  .ds-proc-steps  {
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+  }
+  .ds-proc-step::before, .ds-proc-step::after { display: none; }
+}
+
+@media (max-width: 767px) {
+  .ds-proc-sect   { padding: 84px 0 104px; }
+  .ds-proc-inner  { padding: 0; }
+  .ds-proc-hd     { padding: 0 24px; margin-bottom: 52px; }
+  /* Hide compass on small mobile */
+  .ds-proc-cmp-wrap { display: none; }
+  /* Steps → horizontal snap slider */
+  .ds-proc-steps {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; -ms-overflow-style: none;
+    gap: 0; padding-left: 0;
+  }
+  .ds-proc-steps::-webkit-scrollbar { display: none; }
+  .ds-proc-step {
+    flex: 0 0 calc(100vw - 40px); min-width: 0;
+    scroll-snap-align: start; margin-left: 20px;
+  }
+  .ds-proc-step:last-child { margin-right: 20px; }
+  .ds-proc-mob { display: flex; }
+}
+</style>
+
+<!-- ============================================================
+     SECTION HTML
+============================================================ -->
+<section class="ds-proc-sect" id="ds-proc-sect" aria-label="Designprozess">
+
+  <canvas class="ds-proc-bg" id="ds-proc-bg" aria-hidden="true"></canvas>
+  <div class="ds-proc-glow" id="ds-proc-glow" aria-hidden="true"></div>
+
+  <div class="ds-proc-inner">
+
+    <!-- Header -->
+    <header class="ds-proc-hd">
+      <div class="ds-proc-ey ds-proc-rv" id="ds-proc-ey">
+        <span class="ds-proc-eybar"></span>
+        <span class="ds-proc-eytxt">02 — Prozess</span>
+      </div>
+      <h2 class="ds-proc-ttl ds-proc-rv" style="--d:.15s">
+        <span class="ds-proc-tw">Von der Vision</span>
+        <em class="ds-proc-tg">zum fertigen Raum</em>
+      </h2>
+      <p class="ds-proc-sub ds-proc-rv" style="--d:.3s">
+        Jedes Projekt folgt einem präzisen Ablauf — Strategie, Konzept, 3D-Visualisierung, technische Zeichnungen, Fertigung und makellose Umsetzung.
+      </p>
+    </header>
+
+    <!-- Stage (compass + steps) -->
+    <div class="ds-proc-stage">
+
+      <!-- LEFT: Blueprint Compass -->
+      <div class="ds-proc-cmp-wrap" id="ds-proc-cmp-wrap">
+        <svg class="ds-proc-cmp-svg" id="ds-proc-cmp" viewBox="0 0 400 400"
+             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+          <!-- Faint outer boundary ring -->
+          <circle cx="200" cy="200" r="191" fill="none"
+                  stroke="rgba(200,163,95,.04)" stroke-width="1"/>
+
+          <!-- Outermost tick ring (JS injects ticks into this group) -->
+          <g id="ds-proc-ticks"></g>
+
+          <!-- Faint separator ring -->
+          <circle cx="200" cy="200" r="175" fill="none"
+                  stroke="rgba(200,163,95,.05)" stroke-width=".5"/>
+
+          <!-- ROTATING GROUP 1 — text ring (slow CW) -->
+          <g class="ds-proc-sp1">
+            <path id="ds-proc-cpath"
+                  d="M200,200 m-162,0 a162,162 0 1,1 324,0 a162,162 0 1,1 -324,0"
+                  fill="none"/>
+            <text font-family="Jost,sans-serif" font-size="9"
+                  letter-spacing="10" fill="rgba(200,163,95,.36)">
+              <textPath href="#ds-proc-cpath" startOffset="0%">
+                KONZEPT&#x20;&#xB7;&#x20;PLAN&#x20;&#xB7;&#x20;RENDERING&#x20;&#xB7;&#x20;DETAIL&#x20;&#xB7;&#x20;BAU&#x20;&#xB7;&#x20;UMSETZUNG&#x20;&#xB7;&#x20;
+              </textPath>
+            </text>
+          </g>
+
+          <!-- Static ring -->
+          <circle cx="200" cy="200" r="148" fill="none"
+                  stroke="rgba(200,163,95,.13)" stroke-width="1"/>
+
+          <!-- ROTATING GROUP 2 — main compass arm (fast CW) -->
+          <g class="ds-proc-sp2">
+            <!-- Long arm pointing up -->
+            <line x1="200" y1="200" x2="200" y2="62"
+                  stroke="rgba(200,163,95,.42)" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="200" cy="62" r="3.5" fill="#C8A35F" opacity=".75"/>
+            <!-- Short arm opposite -->
+            <line x1="200" y1="200" x2="200" y2="330"
+                  stroke="rgba(200,163,95,.15)" stroke-width=".5" stroke-linecap="round"/>
+            <!-- Cross arm -->
+            <line x1="200" y1="200" x2="334" y2="200"
+                  stroke="rgba(200,163,95,.2)" stroke-width=".6" stroke-linecap="round"/>
+            <circle cx="334" cy="200" r="2.2" fill="#C8A35F" opacity=".45"/>
+            <line x1="200" y1="200" x2="66" y2="200"
+                  stroke="rgba(200,163,95,.1)" stroke-width=".5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Dashed middle ring -->
+          <circle cx="200" cy="200" r="128" fill="none"
+                  stroke="rgba(200,163,95,.07)" stroke-width=".5"
+                  stroke-dasharray="3,8"/>
+
+          <!-- Solid middle ring -->
+          <circle cx="200" cy="200" r="108" fill="none"
+                  stroke="rgba(200,163,95,.14)" stroke-width="1"/>
+
+          <!-- ROTATING GROUP 3 — inner arm (slow CCW) -->
+          <g class="ds-proc-sp3">
+            <line x1="200" y1="200" x2="200" y2="98"
+                  stroke="rgba(200,163,95,.22)" stroke-width=".6"
+                  stroke-dasharray="3,5" stroke-linecap="round"/>
+            <line x1="200" y1="200" x2="296" y2="200"
+                  stroke="rgba(200,163,95,.12)" stroke-width=".5"
+                  stroke-dasharray="2,6" stroke-linecap="round"/>
+            <circle cx="200" cy="98" r="2.2" fill="#C8A35F" opacity=".38"/>
+          </g>
+
+          <!-- Inner rings -->
+          <circle cx="200" cy="200" r="90" fill="none"
+                  stroke="rgba(200,163,95,.08)" stroke-width=".5"/>
+
+          <!-- ROTATING GROUP 4 — decorative dashes (very slow CW) -->
+          <g class="ds-proc-sp4">
+            <circle cx="200" cy="200" r="72" fill="none"
+                    stroke="rgba(200,163,95,.1)" stroke-width=".5"
+                    stroke-dasharray="8,16"/>
+          </g>
+
+          <!-- Inner filled ring -->
+          <circle cx="200" cy="200" r="56"
+                  fill="rgba(200,163,95,.022)"
+                  stroke="rgba(200,163,95,.18)" stroke-width="1"/>
+
+          <!-- Static cardinal labels -->
+          <text x="200" y="26" text-anchor="middle"
+                font-family="Jost,sans-serif" font-size="7"
+                letter-spacing="2.5" fill="rgba(200,163,95,.42)">KONZEPT</text>
+          <text x="375" y="204" text-anchor="end"
+                font-family="Jost,sans-serif" font-size="7"
+                letter-spacing="2" fill="rgba(200,163,95,.42)">UMSETZUNG</text>
+          <text x="200" y="380" text-anchor="middle"
+                font-family="Jost,sans-serif" font-size="7"
+                letter-spacing="2.5" fill="rgba(200,163,95,.42)">BAU</text>
+          <text x="25" y="204" text-anchor="start"
+                font-family="Jost,sans-serif" font-size="7"
+                letter-spacing="2" fill="rgba(200,163,95,.42)">DESIGN</text>
+
+          <!-- Crosshair lines (static) -->
+          <line x1="200" y1="12" x2="200" y2="56"
+                stroke="rgba(200,163,95,.22)" stroke-width=".5"/>
+          <line x1="200" y1="344" x2="200" y2="388"
+                stroke="rgba(200,163,95,.22)" stroke-width=".5"/>
+          <line x1="12"  y1="200" x2="56"  y2="200"
+                stroke="rgba(200,163,95,.22)" stroke-width=".5"/>
+          <line x1="344" y1="200" x2="388" y2="200"
+                stroke="rgba(200,163,95,.22)" stroke-width=".5"/>
+
+          <!-- Cardinal endpoint dots (static) -->
+          <circle cx="200" cy="14"  r="2.5" fill="#C8A35F" opacity=".5"/>
+          <circle cx="386" cy="200" r="2.5" fill="#C8A35F" opacity=".5"/>
+          <circle cx="200" cy="386" r="2.5" fill="#C8A35F" opacity=".5"/>
+          <circle cx="14"  cy="200" r="2.5" fill="#C8A35F" opacity=".5"/>
+
+          <!-- Center cap ring -->
+          <circle cx="200" cy="200" r="44" fill="none"
+                  stroke="rgba(200,163,95,.12)" stroke-width="1"/>
+
+          <!-- Center text -->
+          <text x="200" y="196" text-anchor="middle"
+                font-family="Jost,sans-serif" font-size="7.5"
+                letter-spacing="4" fill="rgba(200,163,95,.38)">DESIGN</text>
+          <text x="200" y="208" text-anchor="middle"
+                font-family="Cormorant Garamond,serif" font-size="10"
+                letter-spacing="2" font-weight="300" fill="rgba(245,240,232,.36)">PROZESS</text>
+
+          <!-- Pulsing ring (CSS animated) -->
+          <circle class="ds-proc-pulse" cx="200" cy="200" r="10"
+                  fill="none" stroke="rgba(200,163,95,.28)" stroke-width="1"/>
+
+          <!-- Core -->
+          <circle cx="200" cy="200" r="8"  fill="#C8A35F" opacity=".48"/>
+          <circle cx="200" cy="200" r="4.5" fill="#E5C787" opacity=".82"/>
+          <circle cx="200" cy="200" r="1.8" fill="#fff"     opacity=".75"/>
+        </svg>
+
+        <!-- Decorative label below compass -->
+        <div class="ds-proc-cmp-foot" aria-hidden="true">
+          <div class="ds-proc-cmp-num">06</div>
+          <div class="ds-proc-cmp-lbl">Schritte bis zur Fertigstellung</div>
+          <div class="ds-proc-cmp-rule"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Steps with vertical timeline -->
+      <div class="ds-proc-rhs" id="ds-proc-rhs">
+
+        <!-- Vertical timeline (hidden on mobile/tablet) -->
+        <div class="ds-proc-vtl" id="ds-proc-vtl" aria-hidden="true">
+          <div class="ds-proc-vtl-bg"></div>
+          <div class="ds-proc-vtl-fg" id="ds-proc-vtl-fg"></div>
+          <div class="ds-proc-vtl-mk" id="ds-proc-vtl-mk"></div>
+          <!-- Measurement ticks injected by JS -->
+        </div>
+
+        <!-- Steps list (generated by JS) -->
+        <div class="ds-proc-steps" id="ds-proc-steps" role="list"></div>
+
+        <!-- Mobile slider controls -->
+        <nav class="ds-proc-mob" id="ds-proc-mob"
+             aria-label="Navigation des Prozess-Sliders" aria-hidden="true">
+          <button class="ds-proc-arr" id="ds-proc-prev"
+                  type="button" aria-label="Vorheriger Schritt">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <polyline points="13,3 7,10 13,17"/>
+            </svg>
+          </button>
+          <div class="ds-proc-dots" id="ds-proc-dots" role="tablist"></div>
+          <button class="ds-proc-arr" id="ds-proc-next"
+                  type="button" aria-label="Nächster Schritt">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <polyline points="7,3 13,10 7,17"/>
+            </svg>
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fixed explosion canvas (rendered above everything) -->
+<canvas class="ds-proc-xcvs" id="ds-proc-xcvs" aria-hidden="true"></canvas>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1. PROCESS STEP DATA
+  ============================================================ */
+  var STEPS = [
+    { n:'01', cat:'Strategie',
+      title:'Erstgespräch',
+      desc:'Wir verstehen Ihren Raum, Lebensstil, Ihre Marke, Ihr Budget und die emotionale Richtung des Projekts.',
+      tags:['Kundenbriefing','Raumanforderungen','Erste Richtung'],
+      coord:'X:112·Y:088' },
+    { n:'02', cat:'Design',
+      title:'Konzept & Moodboard',
+      desc:'Wir übersetzen Ihre Vision mit Materialien, Farben, Atmosphäre und Referenzen in eine klare Designsprache.',
+      tags:['Moodboard','Materialpalette','Designrichtung'],
+      coord:'X:224·Y:116' },
+    { n:'03', cat:'Architektur',
+      title:'Raumplanung',
+      desc:'Wir strukturieren Bewegung, Zonierung, Möblierung und funktionale Abläufe, bevor die visuelle Gestaltung beginnt.',
+      tags:['Grundrissplanung','Wegeführung','Funktionszonen'],
+      coord:'X:336·Y:152' },
+    { n:'04', cat:'Visualisierung',
+      title:'3D-Visualisierung',
+      desc:'Wir erstellen realistische 3D-Visualisierungen, damit Sie den fertigen Raum vor Beginn der Umsetzung sehen.',
+      tags:['Realistische Renderings','Lichtstudie','Materialvorschau'],
+      coord:'X:448·Y:203' },
+    { n:'05', cat:'Technik',
+      title:'Technische Zeichnungen',
+      desc:'Wir erstellen präzise Zeichnungen für Ausführung, Möbelbau, Beleuchtung, Wände, Decken und Oberflächen.',
+      tags:['CAD-Zeichnungen','Maße','Ausführungsdetails'],
+      coord:'X:560·Y:244' },
+    { n:'06', cat:'Umsetzung',
+      title:'Umsetzung & Styling',
+      desc:'Wir begleiten die Transformation von der Zeichnung in die Realität — mit Fokus auf Finish, Details und finales Styling.',
+      tags:['Baubegleitung','Sonderanfertigung','Finales Styling'],
+      coord:'X:672·Y:288' }
+  ];
+
+  /* ============================================================
+     2. BUILD STEP CARDS
+  ============================================================ */
+  var stepsEl = document.getElementById('ds-proc-steps');
+
+  STEPS.forEach(function (s, i) {
+    var wrap = document.createElement('div');
+    wrap.className  = 'ds-proc-step ds-proc-rv';
+    wrap.setAttribute('role', 'listitem');
+    wrap.style.setProperty('--d', (0.42 + i * 0.1) + 's');
+
+    var card = document.createElement('article');
+    card.className  = 'ds-proc-card';
+    card.tabIndex   = 0;
+    card.setAttribute('aria-label', 'Schritt ' + s.n + ': ' + s.title);
+
+    card.innerHTML =
+      '<div class="ds-proc-shine" aria-hidden="true"></div>' +
+      '<div class="ds-proc-cbody">' +
+        '<div class="ds-proc-ctop">' +
+          '<span class="ds-proc-cnum">' + s.n + '</span>' +
+          '<span class="ds-proc-ccat">' + s.cat + '</span>' +
+        '</div>' +
+        '<h3 class="ds-proc-ctitle">' + s.title + '</h3>' +
+        '<p class="ds-proc-cdesc">' + s.desc + '</p>' +
+        '<div class="ds-proc-rule" aria-hidden="true"></div>' +
+        '<div class="ds-proc-cfoot">' +
+          '<div class="ds-proc-tags">' +
+            s.tags.map(function (t) {
+              return '<span class="ds-proc-tag">' + t + '</span>';
+            }).join('') +
+          '</div>' +
+          '<span class="ds-proc-coord" aria-hidden="true">' + s.coord + '</span>' +
+        '</div>' +
+      '</div>';
+
+    wrap.appendChild(card);
+    stepsEl.appendChild(wrap);
+  });
+
+  /* ============================================================
+     3. SCROLL REVEAL
+  ============================================================ */
+  (function () {
+    var els = document.querySelectorAll('.ds-proc-rv');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('ds-proc-vis'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('ds-proc-vis');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(function (el) { obs.observe(el); });
+  }());
+
+  /* ============================================================
+     4. BACKGROUND CANVAS — 3D STAR FIELD + GRID
+  ============================================================ */
+  var sect   = document.getElementById('ds-proc-sect');
+  var bgCvs  = document.getElementById('ds-proc-bg');
+  var bgCtx  = bgCvs.getContext('2d');
+  var glowEl = document.getElementById('ds-proc-glow');
+  var rawX = 0, rawY = 0, smX = 0, smY = 0;
+
+  function resizeBg () {
+    bgCvs.width  = sect.offsetWidth;
+    bgCvs.height = sect.offsetHeight;
+  }
+  resizeBg();
+
+  /* Star constructor */
+  function Star (init) { this.reset(init); }
+  Star.prototype.reset = function (init) {
+    var W = bgCvs.width, H = bgCvs.height;
+    this.ox = Math.random() * W;
+    this.oy = init ? Math.random() * H : (Math.random() < .5 ? -8 : H + 8);
+    this.x  = this.ox; this.y = this.oy;
+    this.z  = 0.06 + Math.random() * 0.94;
+    this.bR = 0.2 + this.z * 2.4;
+    this.r  = this.bR;
+    this.bA = 0.04 + this.z * 0.58;
+    this.a  = this.bA;
+    this.vx = (Math.random() - .5) * (.03 + this.z * .12);
+    this.vy = -(.01  + Math.random() * (.03 + this.z * .07));
+    this.gold  = Math.random() < .58;
+    this.twink = Math.random() < .40;
+    this.tp    = Math.random() * Math.PI * 2;
+    this.ts    = .013 + Math.random() * .025;
+    this.pf    = .35 + this.z * 2.1;
+  };
+  Star.prototype.tick = function (cx, cy) {
+    var W = bgCvs.width, H = bgCvs.height;
+    this.ox += this.vx; this.oy += this.vy;
+    if (this.oy < -10)    this.oy = H + 10;
+    if (this.ox < -10)    this.ox = W + 10;
+    if (this.ox > W + 10) this.ox = -10;
+    var dx = (smX - cx) / (cx || 1);
+    var dy = (smY - cy) / (cy || 1);
+    this.x = this.ox + dx * this.pf * 26;
+    this.y = this.oy + dy * this.pf * 16;
+    if (this.twink) {
+      this.tp += this.ts;
+      var t = Math.sin(this.tp) * .5 + .5;
+      this.a = this.bA * (.38 + .62 * t);
+      this.r = this.bR * (.80 + .20 * t);
+    }
+  };
+  Star.prototype.draw = function (c) {
+    var col = this.gold
+      ? 'rgba(200,163,95,' + this.a + ')'
+      : 'rgba(245,240,232,' + (this.a * .62) + ')';
+    c.beginPath();
+    c.arc(this.x, this.y, Math.max(.1, this.r), 0, Math.PI * 2);
+    c.fillStyle = col;
+    if (this.z > .55) {
+      c.shadowBlur  = 3 + this.z * 12;
+      c.shadowColor = this.gold ? 'rgba(200,163,95,.42)' : 'rgba(245,240,232,.28)';
+    }
+    c.fill(); c.shadowBlur = 0;
+  };
+
+  var N_STARS = 200, stars = [];
+  function buildStars () {
+    stars = [];
+    for (var i = 0; i < N_STARS; i++) stars.push(new Star(true));
+  }
+  buildStars();
+
+  function drawGrid () {
+    var W = bgCvs.width, H = bgCvs.height, gs = 88;
+    bgCtx.save();
+    bgCtx.strokeStyle = 'rgba(200,163,95,.026)';
+    bgCtx.lineWidth = .5;
+    for (var x = 0; x < W + gs; x += gs) {
+      bgCtx.beginPath(); bgCtx.moveTo(x,0); bgCtx.lineTo(x,H); bgCtx.stroke();
+    }
+    for (var y = 0; y < H + gs; y += gs) {
+      bgCtx.beginPath(); bgCtx.moveTo(0,y); bgCtx.lineTo(W,y); bgCtx.stroke();
+    }
+    bgCtx.strokeStyle = 'rgba(200,163,95,.013)';
+    bgCtx.beginPath(); bgCtx.moveTo(0,0); bgCtx.lineTo(W,H); bgCtx.stroke();
+    bgCtx.beginPath(); bgCtx.moveTo(W,0); bgCtx.lineTo(0,H); bgCtx.stroke();
+    bgCtx.restore();
+  }
+
+  function bgLoop () {
+    bgCtx.clearRect(0, 0, bgCvs.width, bgCvs.height);
+    smX += (rawX - smX) * .046;
+    smY += (rawY - smY) * .046;
+    var cx = bgCvs.width / 2, cy = bgCvs.height / 2;
+    drawGrid();
+    for (var i = 0; i < stars.length; i++) {
+      stars[i].tick(cx, cy); stars[i].draw(bgCtx);
+    }
+    requestAnimationFrame(bgLoop);
+  }
+  bgLoop();
+
+  sect.addEventListener('mousemove', function (e) {
+    var r = sect.getBoundingClientRect();
+    rawX = e.clientX - r.left; rawY = e.clientY - r.top;
+    glowEl.style.left = rawX + 'px'; glowEl.style.top = rawY + 'px';
+    glowEl.style.opacity = '1';
+  });
+  sect.addEventListener('mouseleave', function () { glowEl.style.opacity = '0'; });
+  window.addEventListener('resize', function () { resizeBg(); buildStars(); });
+
+  /* ============================================================
+     5. COMPASS — GENERATE TICK MARKS
+  ============================================================ */
+  (function () {
+    var g   = document.getElementById('ds-proc-ticks');
+    var ns  = 'http://www.w3.org/2000/svg';
+    var cx  = 200, cy = 200, outerR = 175;
+
+    for (var i = 0; i < 72; i++) {
+      var angle  = (i * 5 - 90) * Math.PI / 180;
+      var major  = (i % 18 === 0);  /* cardinal (every 90°) */
+      var medium = (i %  6 === 0);  /* every 30° */
+      var minor  = (i %  3 === 0);  /* every 15° */
+      var innerR = major ? 157 : medium ? 164 : minor ? 169 : 172;
+
+      var x1 = cx + outerR * Math.cos(angle);
+      var y1 = cy + outerR * Math.sin(angle);
+      var x2 = cx + innerR * Math.cos(angle);
+      var y2 = cy + innerR * Math.sin(angle);
+
+      var line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', x1.toFixed(2)); line.setAttribute('y1', y1.toFixed(2));
+      line.setAttribute('x2', x2.toFixed(2)); line.setAttribute('y2', y2.toFixed(2));
+      line.setAttribute('stroke', major  ? 'rgba(200,163,95,.58)'
+                                : medium ? 'rgba(200,163,95,.33)'
+                                : minor  ? 'rgba(200,163,95,.16)'
+                                :          'rgba(200,163,95,.08)');
+      line.setAttribute('stroke-width', major ? '1.6' : medium ? '1' : '.6');
+      line.setAttribute('stroke-linecap', 'round');
+      g.appendChild(line);
+    }
+  }());
+
+  /* ============================================================
+     6. TIMELINE — LINE DRAW + MOVING MARKER
+  ============================================================ */
+  var timelineActive = false;
+  var mkPos = 0, mkDir = 1;
+  var MK_SPEED = 0.00065; /* speed: ~25s per direction at 60fps */
+
+  /* Add measurement ticks to the vtl */
+  (function () {
+    var vtl = document.getElementById('ds-proc-vtl');
+    if (!vtl) return;
+    for (var i = 0; i <= 5; i++) {
+      var tick = document.createElement('div');
+      tick.className = 'ds-proc-vtl-tick';
+      tick.style.top = (i * 20) + '%';
+      vtl.appendChild(tick);
+    }
+  }());
+
+  function animateMk () {
+    if (!timelineActive) return;
+    mkPos += MK_SPEED * mkDir;
+    if (mkPos >= 1) { mkPos = 1; mkDir = -1; }
+    if (mkPos <= 0) { mkPos = 0; mkDir =  1; }
+    var vtl = document.getElementById('ds-proc-vtl');
+    var mk  = document.getElementById('ds-proc-vtl-mk');
+    if (vtl && mk) mk.style.top = (mkPos * vtl.offsetHeight) + 'px';
+    requestAnimationFrame(animateMk);
+  }
+
+  /* Trigger line draw when section enters viewport */
+  if ('IntersectionObserver' in window) {
+    var tlObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !timelineActive) {
+          /* Delay so reveal animations settle first */
+          setTimeout(function () {
+            var fg = document.getElementById('ds-proc-vtl-fg');
+            if (fg) fg.style.height = '100%';
+            /* Start marker after line finishes drawing (~2.2s) */
+            setTimeout(function () {
+              timelineActive = true;
+              animateMk();
+            }, 2400);
+          }, 600);
+          tlObs.disconnect();
+        }
+      });
+    }, { threshold: 0.2 });
+    tlObs.observe(document.getElementById('ds-proc-sect'));
+  }
+
+  /* ============================================================
+     7. CARD 3D TILT + SHINE
+  ============================================================ */
+  var reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  document.querySelectorAll('.ds-proc-card').forEach(function (card) {
+    var shine = card.querySelector('.ds-proc-shine');
+
+    if (!reduced) {
+      card.addEventListener('mousemove', function (e) {
+        var r  = card.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width  - .5) * 2;
+        var ny = ((e.clientY - r.top)  / r.height - .5) * 2;
+        /* Suppress transform transition during movement */
+        card.style.transition = 'border-color .4s,box-shadow .4s,background .4s';
+        card.style.transform  =
+          'perspective(900px) rotateX(' + (ny * -5.5) + 'deg)' +
+          ' rotateY(' + (nx * 5.5) + 'deg) translateY(-8px) scale(1.02)';
+        if (shine) {
+          shine.style.left    = (e.clientX - r.left) + 'px';
+          shine.style.top     = (e.clientY - r.top)  + 'px';
+          shine.style.opacity = '1';
+        }
+      });
+      card.addEventListener('mouseleave', function () {
+        /* Smooth spring-back */
+        card.style.transition =
+          'transform .6s cubic-bezier(.23,1,.32,1),' +
+          'border-color .4s,box-shadow .4s,background .4s';
+        card.style.transform = '';
+        if (shine) shine.style.opacity = '0';
+      });
+    }
+
+    card.addEventListener('click', function (e) { bpActivate(e.clientX, e.clientY, card); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        var r = card.getBoundingClientRect();
+        bpActivate(r.left + r.width / 2, r.top + r.height / 2, card);
+      }
+    });
+  });
+
+  /* ============================================================
+     8. BLUEPRINT ACTIVATION EFFECT
+     ─ Crosshair lines + expanding ring + gold dust particles
+  ============================================================ */
+  var xcvs = document.getElementById('ds-proc-xcvs');
+  var xctx = xcvs.getContext('2d');
+  var xParts = [], xRings = [], xCrosses = [];
+  var xRAF  = null;
+
+  function resizeX () { xcvs.width = window.innerWidth; xcvs.height = window.innerHeight; }
+  resizeX();
+  window.addEventListener('resize', resizeX);
+
+  var GPAL = [
+    [200,163,95],[226,192,120],[245,215,148],[212,168,62],
+    [255,238,192],[180,140,68],[238,206,136]
+  ];
+
+  /* Gold dust mote */
+  function Mote (x, y, wave) {
+    this.x = x; this.y = y;
+    var a   = Math.random() * Math.PI * 2;
+    var spd = wave === 0 ? .4 + Math.random() * 2.8 : .1 + Math.random() * 1.2;
+    this.vx = Math.cos(a) * spd;
+    this.vy = Math.sin(a) * spd * .72 - Math.random() * .45;
+    this.life = 1;
+    this.dec  = wave === 0 ? .009 + Math.random() * .014 : .004 + Math.random() * .008;
+    this.sz   = wave === 0 ? .6 + Math.random() * 2.6 : .4 + Math.random() * 1.5;
+    this.grav = .011 + Math.random() * .006;
+    this.drft = (Math.random() - .5) * .024;
+    var c = GPAL[Math.floor(Math.random() * GPAL.length)];
+    this.r = c[0]; this.g = c[1]; this.b = c[2];
+    this.streak = Math.random() < .14 && wave === 0;
+    this.glow   = 5 + Math.random() * 13;
+  }
+  Mote.prototype.step = function () {
+    this.vx += this.drft; this.vx *= .988; this.vy *= .988; this.vy += this.grav;
+    this.x += this.vx; this.y += this.vy;
+    this.life -= this.dec; this.sz *= .994;
+  };
+  Mote.prototype.render = function (c) {
+    if (this.life <= 0) return;
+    var al = Math.pow(this.life, 1.8) * .85;
+    c.save(); c.globalAlpha = al;
+    if (this.streak) {
+      var len = Math.hypot(this.vx, this.vy) * 5 * this.life;
+      var ang = Math.atan2(this.vy, this.vx);
+      c.strokeStyle = 'rgba(' + this.r + ',' + this.g + ',' + this.b + ',' + al + ')';
+      c.lineWidth = Math.max(.15, this.sz * .28); c.lineCap = 'round';
+      c.shadowBlur = this.glow;
+      c.shadowColor = 'rgba(' + this.r + ',' + this.g + ',' + this.b + ',.5)';
+      c.beginPath();
+      c.moveTo(this.x, this.y);
+      c.lineTo(this.x - Math.cos(ang) * len, this.y - Math.sin(ang) * len);
+      c.stroke();
+    } else {
+      c.shadowBlur = this.glow * this.life;
+      c.shadowColor = 'rgba(' + this.r + ',' + this.g + ',' + this.b + ',.58)';
+      c.fillStyle   = 'rgba(' + this.r + ',' + this.g + ',' + this.b + ',' + al + ')';
+      c.beginPath(); c.arc(this.x, this.y, Math.max(.08, this.sz), 0, Math.PI * 2); c.fill();
+      if (this.sz > 1.8 && this.life > .55) {
+        c.fillStyle = 'rgba(255,248,215,' + (al * .36) + ')';
+        c.beginPath(); c.arc(this.x, this.y, this.sz * .28, 0, Math.PI * 2); c.fill();
+      }
+    }
+    c.restore();
+  };
+  Object.defineProperty(Mote.prototype, 'dead', { get: function () { return this.life <= 0 || this.sz < .06; }});
+
+  /* Expanding ring */
+  function Ring (x, y) { this.x = x; this.y = y; this.r = 0; this.a = .82; }
+  Ring.prototype.step   = function () { this.r += 4.2; this.a -= .046; };
+  Ring.prototype.render = function (c) {
+    if (this.a <= 0) return;
+    c.save(); c.globalAlpha = Math.max(0, this.a);
+    c.strokeStyle = 'rgba(200,163,95,' + this.a + ')';
+    c.lineWidth = 1.5; c.shadowBlur = 18;
+    c.shadowColor = 'rgba(200,163,95,.6)';
+    c.beginPath(); c.arc(this.x, this.y, this.r, 0, Math.PI * 2); c.stroke();
+    c.restore();
+  };
+  Object.defineProperty(Ring.prototype, 'dead', { get: function () { return this.a <= 0; }});
+
+  /* Blueprint crosshair lines */
+  function Cross (x, y) {
+    this.x = x; this.y = y; this.len = 0; this.maxLen = 100; this.a = .88;
+  }
+  Cross.prototype.step   = function () {
+    this.len = Math.min(this.maxLen, this.len + 8); this.a -= .038;
+  };
+  Cross.prototype.render = function (c) {
+    if (this.a <= 0) return;
+    c.save(); c.globalAlpha = Math.max(0, this.a);
+    c.strokeStyle = 'rgba(200,163,95,' + this.a + ')';
+    c.lineWidth = .85; c.lineCap = 'round';
+    c.shadowBlur = 10; c.shadowColor = 'rgba(200,163,95,.55)';
+    /* Horizontal */
+    c.beginPath();
+    c.moveTo(this.x - this.len, this.y); c.lineTo(this.x + this.len, this.y); c.stroke();
+    /* Vertical */
+    c.beginPath();
+    c.moveTo(this.x, this.y - this.len); c.lineTo(this.x, this.y + this.len); c.stroke();
+    /* Small corner ticks (45° diagonals, shorter) */
+    var d = this.len * .35;
+    c.globalAlpha = this.a * .5;
+    c.beginPath(); c.moveTo(this.x + d, this.y - d); c.lineTo(this.x + d * 1.5, this.y - d * 1.5); c.stroke();
+    c.beginPath(); c.moveTo(this.x - d, this.y - d); c.lineTo(this.x - d * 1.5, this.y - d * 1.5); c.stroke();
+    c.beginPath(); c.moveTo(this.x + d, this.y + d); c.lineTo(this.x + d * 1.5, this.y + d * 1.5); c.stroke();
+    c.beginPath(); c.moveTo(this.x - d, this.y + d); c.lineTo(this.x - d * 1.5, this.y + d * 1.5); c.stroke();
+    c.restore();
+  };
+  Object.defineProperty(Cross.prototype, 'dead', { get: function () { return this.a <= 0; }});
+
+  /* Blueprint activation */
+  function bpActivate (x, y, card) {
+    /* Flash card */
+    card.style.transition  = 'border-color .06s,box-shadow .06s';
+    card.style.borderColor = 'rgba(200,163,95,.88)';
+    card.style.boxShadow   = '0 0 40px rgba(200,163,95,.3)';
+    setTimeout(function () {
+      card.style.transition  = 'border-color 1s,box-shadow 1s,background .4s';
+      card.style.borderColor = '';
+      card.style.boxShadow   = '';
+      setTimeout(function () { card.style.transition = ''; }, 1100);
+    }, 70);
+
+    /* Spawn effects */
+    xRings.push(new Ring(x, y));
+    xCrosses.push(new Cross(x, y));
+    for (var i = 0; i < 80; i++) xParts.push(new Mote(x, y, 0));
+    /* Delayed secondary dust */
+    setTimeout(function () {
+      for (var j = 0; j < 48; j++) xParts.push(new Mote(x, y, 1));
+    }, 65);
+
+    if (!xRAF) runFX();
+  }
+
+  function runFX () {
+    xctx.clearRect(0, 0, xcvs.width, xcvs.height);
+    xRings.forEach(function (r) { r.step(); r.render(xctx); });
+    xRings = xRings.filter(function (r) { return !r.dead; });
+    xCrosses.forEach(function (c) { c.step(); c.render(xctx); });
+    xCrosses = xCrosses.filter(function (c) { return !c.dead; });
+    xParts.forEach(function (p) { p.step(); p.render(xctx); });
+    xParts = xParts.filter(function (p) { return !p.dead; });
+
+    if (xParts.length > 0 || xRings.length > 0 || xCrosses.length > 0) {
+      xRAF = requestAnimationFrame(runFX);
+    } else {
+      xctx.clearRect(0, 0, xcvs.width, xcvs.height);
+      xRAF = null;
+    }
+  }
+
+  /* ============================================================
+     9. MOBILE SLIDER
+     Native scroll-snap + JS for arrows / dots / keyboard
+  ============================================================ */
+  var slide    = 0;
+  var isMob    = false;
+  var scrollTm;
+  var stepsEl2 = document.getElementById('ds-proc-steps');
+
+  function checkMob () {
+    isMob = window.innerWidth < 768;
+    var mob = document.getElementById('ds-proc-mob');
+    if (isMob) {
+      mob.style.display = 'flex';
+      mob.setAttribute('aria-hidden', 'false');
+      buildDots();
+      goTo(slide, false);
+    } else {
+      mob.style.display = 'none';
+      mob.setAttribute('aria-hidden', 'true');
+      stepsEl2.scrollLeft = 0;
+    }
+  }
+
+  function buildDots () {
+    var dc = document.getElementById('ds-proc-dots');
+    dc.innerHTML = '';
+    STEPS.forEach(function (_, i) {
+      var b = document.createElement('button');
+      b.className = 'ds-proc-dot' + (i === slide ? ' on' : '');
+      b.setAttribute('aria-label', 'Go to step ' + (i + 1));
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === slide ? 'true' : 'false');
+      b.addEventListener('click', function () { goTo(i); });
+      dc.appendChild(b);
+    });
+  }
+
+  function updateDots () {
+    document.querySelectorAll('.ds-proc-dot').forEach(function (d, i) {
+      var on = i === slide;
+      d.classList.toggle('on', on);
+      d.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function goTo (idx, anim) {
+    if (anim === undefined) anim = true;
+    var steps = stepsEl2.querySelectorAll('.ds-proc-step');
+    slide = Math.max(0, Math.min(steps.length - 1, idx));
+    var tgt = steps[slide];
+    if (!tgt) return;
+    /* offsetLeft includes margin-left:20px; subtract 20 to show 20px gap */
+    stepsEl2.scrollTo({ left: tgt.offsetLeft - 20, behavior: anim ? 'smooth' : 'auto' });
+    updateDots();
+  }
+
+  stepsEl2.addEventListener('scroll', function () {
+    if (!isMob) return;
+    clearTimeout(scrollTm);
+    scrollTm = setTimeout(function () {
+      var steps = [].slice.call(stepsEl2.querySelectorAll('.ds-proc-step'));
+      var sl    = stepsEl2.scrollLeft + 20;
+      var best  = 0, minD = Infinity;
+      steps.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft - sl);
+        if (d < minD) { minD = d; best = i; }
+      });
+      if (best !== slide) { slide = best; updateDots(); }
+    }, 45);
+  }, { passive: true });
+
+  document.getElementById('ds-proc-prev').addEventListener('click', function () { goTo(slide - 1); });
+  document.getElementById('ds-proc-next').addEventListener('click', function () { goTo(slide + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!isMob) return;
+    if (e.key === 'ArrowLeft')  goTo(slide - 1);
+    if (e.key === 'ArrowRight') goTo(slide + 1);
+  });
+
+  checkMob();
+  window.addEventListener('resize', function () { checkMob(); resizeBg(); buildStars(); });
+
+}());
+</script>
+<section class="ds-svc-sect" id="ds-svc-sect" aria-label="Leistungen">
+  <div class="ds-svc-cin" id="ds-svcCin" aria-hidden="true">
+    <div class="ds-svc-lb ds-svc-lb-t" id="ds-svcLbT"></div>
+    <div class="ds-svc-lb ds-svc-lb-b" id="ds-svcLbB"></div>
+    <div class="ds-svc-door ds-svc-door-l" id="ds-svcDoorL"></div>
+    <div class="ds-svc-door ds-svc-door-r" id="ds-svcDoorR"></div>
+    <div class="ds-svc-seam" id="ds-svcSeam"></div>
+    <div class="ds-svc-flash" id="ds-svcFlash"></div>
+  </div>
+  <canvas class="ds-svc-bg" id="ds-svcBg" aria-hidden="true"></canvas>
+  <div class="ds-svc-glow" id="ds-svcGlow" aria-hidden="true"></div>
+  <div class="ds-svc-inner">
+    <header class="ds-svc-hd">
+      <div class="ds-svc-ey ds-svc-cin-el" id="ds-svcEy" style="--cd:0s">
+        <span class="ds-svc-ey-bar"></span>
+        <span class="ds-svc-ey-txt">01 &mdash; Leistungen</span>
+      </div>
+      <h2 class="ds-svc-ttl ds-svc-cin-el" id="ds-svcTit" style="--cd:.14s">
+        <span class="ds-svc-tw">Sechs Designdisziplinen,</span>
+        <em class="ds-svc-tg">ein gemeinsamer Maßstab</em>
+      </h2>
+      <p class="ds-svc-sub ds-svc-cin-el" id="ds-svcSub" style="--cd:.28s">
+        Von privaten Wohnräumen bis zur Hotellerie folgt jedes Projekt einem verfeinerten Prozess &mdash; Konzept, 3D-Visualisierung, technische Zeichnungen, individuelle Fertigung und finale Umsetzung.
+      </p>
+    </header>
+    <div class="ds-svc-wrap">
+      <div class="ds-svc-grid" id="ds-svcGrid" role="list"></div>
+    </div>
+    <nav class="ds-svc-mob" id="ds-svcMob" aria-label="Slider-Navigation" aria-hidden="true">
+      <button class="ds-svc-arr" id="ds-svcPrev" type="button" aria-label="Vorherige Leistung">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><polyline points="13,3 7,10 13,17"/></svg>
+      </button>
+      <div class="ds-svc-dots" id="ds-svcDots" role="tablist"></div>
+      <button class="ds-svc-arr" id="ds-svcNext" type="button" aria-label="Nächste Leistung">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><polyline points="7,3 13,10 7,17"/></svg>
+      </button>
+    </nav>
+  </div>
+</section>
+<canvas class="ds-svc-xcvs" id="ds-svcXcvs" aria-hidden="true"></canvas>
+<script>
+(function(){
+'use strict';
+
+var CARDS=[
+  {n:'01',cat:'Privatkunden',title:'Wohnräume',desc:'Von Apartments bis Villen gestalten wir Wohnräume, die ruhig, funktional und persönlich wirken.',items:['Wohn- & Schlafzimmer','Küchen & Bäder','Ankleiden']},
+  {n:'02',cat:'Gewerbe',title:'Retail &\nBoutiquen',desc:'Wir verwandeln Stores durch Licht, Materialien, Wegeführung und Präsentationslogik in markenprägende Kundenerlebnisse.',items:['Flagship-Stores','Showrooms','Pop-up-Konzepte']},
+  {n:'03',cat:'Gastronomie',title:'Restaurants\n& Cafés',desc:'Wir gestalten Räume, die im Gedächtnis bleiben — Atmosphäre, Akustik, Licht, Sitzfluss und Markenidentität.',items:['Fine Dining','Café-Konzepte','Hotelbars']},
+  {n:'04',cat:'Hotellerie',title:'Hotels &\nSuiten',desc:'Von der Rezeption bis zum Zimmer wird jedes Detail gestaltet, um Komfort, Rhythmus und ein Premium-Gasterlebnis zu schaffen.',items:['Lobbys & Rezeption','Suiten & Zimmer','Spa & Wellness']},
+  {n:'05',cat:'Arbeitswelten',title:'Büros &\nZentralen',desc:'Arbeitswelten für Konzentration, Produktivität, Identität und einen bleibenden Eindruck bei Ihren Kunden.',items:['Executive Floors','Meeting-Suiten','Empfang & Lounges']},
+  {n:'06',cat:'Fertigung',title:'Möbel\nnach Maß',desc:'Maßgefertigte Möbel, Wandverkleidungen, Tischlerarbeiten sowie Stein-, Holz- und Metalldetails — von CAD bis zur Umsetzung.',items:['Einbaumöbel','Holz & Furnier','Stein & Metall']}
+];
+
+/* Each card starts in a different 3D rotated/scaled position far behind the screen */
+var INIT_TFORMS=[
+  'perspective(1100px) translateZ(-1400px) rotateY( 220deg) scale(.04)',
+  'perspective(1100px) translateZ(-1400px) rotateY(-220deg) scale(.04)',
+  'perspective(1100px) translateZ(-1400px) rotateX(-38deg) rotateY(180deg) scale(.04)',
+  'perspective(1100px) translateZ(-1400px) rotateY(-200deg) rotateX(28deg) scale(.04)',
+  'perspective(1100px) translateZ(-1400px) rotateX( 32deg) rotateY(200deg) scale(.04)',
+  'perspective(1100px) translateZ(-1400px) rotateY(-180deg) rotateX(-22deg) scale(.04)'
+];
+var FINAL_TFORM='perspective(1100px) translateZ(0) rotateY(0deg) rotateX(0deg) scale(1)';
+var ANIM_MS=1300;
+
+/* BUILD CARDS — hidden initially via inline style */
+var grid=document.getElementById('ds-svcGrid');
+CARDS.forEach(function(d,i){
+  var el=document.createElement('article');
+  el.className='ds-svc-card';
+  el.tabIndex=0;
+  el.setAttribute('role','listitem');
+  el.setAttribute('aria-label',d.title.replace('\n',' '));
+  /* Start invisible + deep in 3D space */
+  el.style.opacity='0';
+  el.style.transform=INIT_TFORMS[i];
+  el.innerHTML=
+    '<div class="ds-svc-shine" aria-hidden="true"></div>'+
+    '<div class="ds-svc-cbody">'+
+      '<div class="ds-svc-ctop">'+
+        '<span class="ds-svc-cnum">'+d.n+'</span>'+
+        '<span class="ds-svc-ccat">'+d.cat+'</span>'+
+      '</div>'+
+      '<h3 class="ds-svc-ctitle">'+d.title.replace('\n','<br>')+'</h3>'+
+      '<p class="ds-svc-cdesc">'+d.desc+'</p>'+
+      '<div class="ds-svc-rule" aria-hidden="true"></div>'+
+      '<ul class="ds-svc-list" aria-label="Includes">'+
+        d.items.map(function(it){return'<li class="ds-svc-li">'+it+'</li>';}).join('')+
+      '</ul>'+
+    '</div>';
+  grid.appendChild(el);
+});
+
+/* ── CINEMA CONTROLLER ─────────────────────────────────── */
+var reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Show everything instantly (mobile / reduced motion) */
+function showAllImmediate(){
+  document.getElementById('ds-svcCin').style.display='none';
+  ['ds-svcEy','ds-svcTit','ds-svcSub'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.classList.add('ds-svc-show');
+  });
+  document.querySelectorAll('.ds-svc-card').forEach(function(c){
+    c.style.transition='none';
+    c.style.transform='';
+    c.style.opacity='1';
+    c.classList.add('ds-svc-settled');
+  });
+}
+
+/* Full cinematic reveal (desktop) */
+function runCinema(){
+  var lbT=document.getElementById('ds-svcLbT'),lbB=document.getElementById('ds-svcLbB');
+  var dL =document.getElementById('ds-svcDoorL'),dR=document.getElementById('ds-svcDoorR');
+  var seam=document.getElementById('ds-svcSeam'),flash=document.getElementById('ds-svcFlash');
+  var cin =document.getElementById('ds-svcCin');
+  var cards=[].slice.call(document.querySelectorAll('.ds-svc-card'));
+
+  /* ── Phase 0 (immediate): Letterbox bars retract ─── */
+  requestAnimationFrame(function(){
+    lbT.classList.add('ds-open');
+    lbB.classList.add('ds-open');
+  });
+
+  /* ── Phase 1 (t=540ms): Centre seam flares ──────── */
+  setTimeout(function(){ seam.classList.add('ds-flare'); },540);
+
+  /* ── Phase 2 (t=800ms): Doors blast open + bloom ── */
+  setTimeout(function(){
+    flash.classList.add('ds-show');
+    setTimeout(function(){flash.classList.remove('ds-show');},360);
+    seam.classList.remove('ds-flare');
+    seam.classList.add('ds-gone');
+    dL.classList.add('ds-open');
+    dR.classList.add('ds-open');
+  },800);
+
+  /* ── Phase 3 (t=1300–1740ms): Header fades in ───── */
+  setTimeout(function(){document.getElementById('ds-svcEy').classList.add('ds-svc-show');},1300);
+  setTimeout(function(){document.getElementById('ds-svcTit').classList.add('ds-svc-show');},1520);
+  setTimeout(function(){document.getElementById('ds-svcSub').classList.add('ds-svc-show');},1740);
+
+  /* ── Phase 4 (t=1700ms+): Cards spin in from far ── */
+  /*
+     Each card uses CSS TRANSITION (not keyframes) for reliability:
+     1. Card starts with inline opacity:0 + 3D far-away transform (set at build time)
+     2. We force a reflow so the browser commits that starting state
+     3. We apply a CSS transition + set the final state
+     4. The browser animates between states
+     5. After the transition duration, we clean up inline styles
+  */
+  cards.forEach(function(card,i){
+    setTimeout(function(){
+      /* Step 1 — commit starting state via reflow */
+      void card.offsetHeight;
+      /* Step 2 — apply transition property first */
+      card.style.transition=
+        'opacity '+( ANIM_MS/1000 )+'s ease, '+
+        'transform '+(ANIM_MS/1000)+'s cubic-bezier(.22,1,.36,1)';
+      /* Step 3 — set target: visible at natural position */
+      card.style.opacity='1';
+      card.style.transform=FINAL_TFORM;
+      /* Step 4 — after animation lands, clear inline styles → settled state */
+      setTimeout(function(){
+        card.style.transition='none';
+        card.style.transform='';
+        card.style.opacity='1';
+        /* small rAF so "none" transition doesn't affect anything */
+        requestAnimationFrame(function(){
+          card.style.transition='';
+          card.classList.add('ds-svc-settled');
+        });
+      }, ANIM_MS+60);
+    }, 1700 + i*190);
+  });
+
+  /* Cleanup overlay after all cards settled */
+  setTimeout(function(){ cin.style.display='none'; },5500);
+}
+
+function initReveal(){
+  if(reduced||window.innerWidth<768){ showAllImmediate(); return; }
+  if(!('IntersectionObserver' in window)){ runCinema(); return; }
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ runCinema(); obs.disconnect(); }
+    });
+  },{threshold:0.1});
+  obs.observe(document.getElementById('ds-svc-sect'));
+}
+initReveal();
+
+/* ── BACKGROUND CANVAS ─────────────────────────────────── */
+var sect=document.getElementById('ds-svc-sect');
+var bgCvs=document.getElementById('ds-svcBg'),bgCtx=bgCvs.getContext('2d');
+var glowEl=document.getElementById('ds-svcGlow');
+var rawX=0,rawY=0,smX=0,smY=0;
+function resizeBg(){bgCvs.width=sect.offsetWidth;bgCvs.height=sect.offsetHeight;}
+resizeBg();
+function Star(init){this.reset(init);}
+Star.prototype.reset=function(init){
+  var W=bgCvs.width,H=bgCvs.height;
+  this.ox=Math.random()*W;this.oy=init?Math.random()*H:(Math.random()<.5?-8:H+8);
+  this.x=this.ox;this.y=this.oy;this.z=0.06+Math.random()*0.94;
+  this.bR=0.22+this.z*2.6;this.r=this.bR;this.bA=0.04+this.z*0.62;this.a=this.bA;
+  this.vx=(Math.random()-.5)*(.03+this.z*.14);this.vy=-(.01+Math.random()*(.035+this.z*.07));
+  this.gold=Math.random()<.57;this.twink=Math.random()<.40;
+  this.tp=Math.random()*Math.PI*2;this.ts=.013+Math.random()*.026;this.pf=.36+this.z*2.15;
+};
+Star.prototype.tick=function(cx,cy){
+  var W=bgCvs.width,H=bgCvs.height;
+  this.ox+=this.vx;this.oy+=this.vy;
+  if(this.oy<-10)this.oy=H+10;if(this.ox<-10)this.ox=W+10;if(this.ox>W+10)this.ox=-10;
+  var dx=(smX-cx)/(cx||1),dy=(smY-cy)/(cy||1);
+  this.x=this.ox+dx*this.pf*27;this.y=this.oy+dy*this.pf*17;
+  if(this.twink){this.tp+=this.ts;var t=Math.sin(this.tp)*.5+.5;this.a=this.bA*(.38+.62*t);this.r=this.bR*(.80+.20*t);}
+};
+Star.prototype.draw=function(c){
+  var col=this.gold?'rgba(201,164,92,'+this.a+')':'rgba(245,240,232,'+(this.a*.64)+')';
+  c.beginPath();c.arc(this.x,this.y,Math.max(.1,this.r),0,Math.PI*2);c.fillStyle=col;
+  if(this.z>.55){c.shadowBlur=3+this.z*12;c.shadowColor=this.gold?'rgba(201,164,92,.44)':'rgba(245,240,232,.28)';}
+  c.fill();c.shadowBlur=0;
+};
+var stars=[];
+function buildStars(){stars=[];for(var i=0;i<210;i++)stars.push(new Star(true));}
+buildStars();
+function drawGrid(){
+  var W=bgCvs.width,H=bgCvs.height,gs=88;
+  bgCtx.save();bgCtx.strokeStyle='rgba(201,164,92,.027)';bgCtx.lineWidth=.5;
+  for(var x=0;x<W+gs;x+=gs){bgCtx.beginPath();bgCtx.moveTo(x,0);bgCtx.lineTo(x,H);bgCtx.stroke();}
+  for(var y=0;y<H+gs;y+=gs){bgCtx.beginPath();bgCtx.moveTo(0,y);bgCtx.lineTo(W,y);bgCtx.stroke();}
+  bgCtx.strokeStyle='rgba(201,164,92,.012)';
+  bgCtx.beginPath();bgCtx.moveTo(0,0);bgCtx.lineTo(W,H);bgCtx.stroke();
+  bgCtx.beginPath();bgCtx.moveTo(W,0);bgCtx.lineTo(0,H);bgCtx.stroke();
+  bgCtx.restore();
+}
+function bgLoop(){
+  bgCtx.clearRect(0,0,bgCvs.width,bgCvs.height);
+  smX+=(rawX-smX)*.048;smY+=(rawY-smY)*.048;
+  var cx=bgCvs.width/2,cy=bgCvs.height/2;
+  drawGrid();
+  for(var i=0;i<stars.length;i++){stars[i].tick(cx,cy);stars[i].draw(bgCtx);}
+  requestAnimationFrame(bgLoop);
+}
+bgLoop();
+sect.addEventListener('mousemove',function(e){
+  var r=sect.getBoundingClientRect();rawX=e.clientX-r.left;rawY=e.clientY-r.top;
+  glowEl.style.left=rawX+'px';glowEl.style.top=rawY+'px';glowEl.style.opacity='1';
+});
+sect.addEventListener('mouseleave',function(){glowEl.style.opacity='0';});
+window.addEventListener('resize',function(){resizeBg();buildStars();});
+
+/* ── CARD HOVER TILT + SHINE ───────────────────────────── */
+document.querySelectorAll('.ds-svc-card').forEach(function(card){
+  var shine=card.querySelector('.ds-svc-shine');
+  if(!reduced){
+    card.addEventListener('mousemove',function(e){
+      if(!card.classList.contains('ds-svc-settled'))return; /* skip during fly-in */
+      var r=card.getBoundingClientRect();
+      var nx=((e.clientX-r.left)/r.width-.5)*2,ny=((e.clientY-r.top)/r.height-.5)*2;
+      card.style.transition='border-color .4s,box-shadow .4s,background .4s';
+      card.style.transform='perspective(900px) rotateX('+(ny*-6)+'deg) rotateY('+(nx*6)+'deg) translateY(-9px) scale(1.022)';
+      if(shine){shine.style.left=(e.clientX-r.left)+'px';shine.style.top=(e.clientY-r.top)+'px';shine.style.opacity='1';}
+    });
+    card.addEventListener('mouseleave',function(){
+      if(!card.classList.contains('ds-svc-settled'))return;
+      card.style.transition='transform .6s cubic-bezier(.23,1,.32,1),border-color .4s,box-shadow .4s,background .4s';
+      card.style.transform='';if(shine)shine.style.opacity='0';
+    });
+  }
+  card.addEventListener('click',function(e){burst(e.clientX,e.clientY);});
+  card.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();var r=card.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);}
+  });
+});
+
+/* ── GOLDEN DUST EXPLOSION ─────────────────────────────── */
+var xcvs=document.getElementById('ds-svcXcvs'),xctx=xcvs.getContext('2d');
+var dust=[],rings=[],xraf=null;
+function resizeX(){xcvs.width=window.innerWidth;xcvs.height=window.innerHeight;}
+resizeX();window.addEventListener('resize',resizeX);
+var PAL=[[201,164,92],[226,192,122],[245,216,148],[212,168,65],[255,240,195],[180,140,70],[238,208,138]];
+function Mote(x,y,wave){
+  this.x=x;this.y=y;var a=Math.random()*Math.PI*2;
+  var sp=wave===0?.4+Math.random()*3:.1+Math.random()*1.3;
+  this.vx=Math.cos(a)*sp;this.vy=Math.sin(a)*sp*.72-Math.random()*.5;
+  this.life=1;this.dec=wave===0?.009+Math.random()*.015:.004+Math.random()*.009;
+  this.sz=wave===0?.6+Math.random()*2.8:.4+Math.random()*1.6;
+  this.grav=.011+Math.random()*.007;this.drft=(Math.random()-.5)*.025;
+  var c=PAL[Math.floor(Math.random()*PAL.length)];this.r=c[0];this.g=c[1];this.b=c[2];
+  this.streak=Math.random()<.14&&wave===0;this.glow=5+Math.random()*13;
+}
+Mote.prototype.step=function(){
+  this.vx+=this.drft;this.vx*=.988;this.vy*=.988;this.vy+=this.grav;
+  this.x+=this.vx;this.y+=this.vy;this.life-=this.dec;this.sz*=.993;
+};
+Mote.prototype.render=function(c){
+  if(this.life<=0)return;var al=Math.pow(this.life,1.8)*.86;c.save();c.globalAlpha=al;
+  if(this.streak){
+    var len=Math.hypot(this.vx,this.vy)*5*this.life,ang=Math.atan2(this.vy,this.vx);
+    c.strokeStyle='rgba('+this.r+','+this.g+','+this.b+','+al+')';
+    c.lineWidth=Math.max(.15,this.sz*.28);c.lineCap='round';
+    c.shadowBlur=this.glow;c.shadowColor='rgba('+this.r+','+this.g+','+this.b+',.5)';
+    c.beginPath();c.moveTo(this.x,this.y);c.lineTo(this.x-Math.cos(ang)*len,this.y-Math.sin(ang)*len);c.stroke();
+  }else{
+    c.shadowBlur=this.glow*this.life;c.shadowColor='rgba('+this.r+','+this.g+','+this.b+',.58)';
+    c.fillStyle='rgba('+this.r+','+this.g+','+this.b+','+al+')';
+    c.beginPath();c.arc(this.x,this.y,Math.max(.08,this.sz),0,Math.PI*2);c.fill();
+    if(this.sz>1.8&&this.life>.55){c.fillStyle='rgba(255,248,215,'+(al*.38)+')';c.beginPath();c.arc(this.x,this.y,this.sz*.28,0,Math.PI*2);c.fill();}
+  }
+  c.restore();
+};
+Object.defineProperty(Mote.prototype,'dead',{get:function(){return this.life<=0||this.sz<.06;}});
+function Ring(x,y){this.x=x;this.y=y;this.r=0;this.a=.84;}
+Ring.prototype.step=function(){this.r+=4.2;this.a-=.046;};
+Ring.prototype.render=function(c){
+  if(this.a<=0)return;c.save();c.globalAlpha=Math.max(0,this.a);
+  c.strokeStyle='rgba(201,164,92,'+this.a+')';c.lineWidth=1.5;c.shadowBlur=18;c.shadowColor='rgba(201,164,92,.62)';
+  c.beginPath();c.arc(this.x,this.y,this.r,0,Math.PI*2);c.stroke();c.restore();
+};
+Object.defineProperty(Ring.prototype,'dead',{get:function(){return this.a<=0;}});
+function burst(x,y){
+  for(var i=0;i<95;i++)dust.push(new Mote(x,y,0));
+  rings.push(new Ring(x,y));
+  setTimeout(function(){for(var j=0;j<55;j++)dust.push(new Mote(x,y,1));},65);
+  if(!xraf)runBurst();
+}
+function runBurst(){
+  xctx.clearRect(0,0,xcvs.width,xcvs.height);
+  rings.forEach(function(r){r.step();r.render(xctx);});rings=rings.filter(function(r){return!r.dead;});
+  dust.forEach(function(p){p.step();p.render(xctx);});dust=dust.filter(function(p){return!p.dead;});
+  if(dust.length>0||rings.length>0){xraf=requestAnimationFrame(runBurst);}
+  else{xctx.clearRect(0,0,xcvs.width,xcvs.height);xraf=null;}
+}
+
+/* ── MOBILE SLIDER ─────────────────────────────────────── */
+var slide=0,isMob=false,scrollTm;
+function checkMob(){
+  isMob=window.innerWidth<768;
+  var mob=document.getElementById('ds-svcMob');
+  if(isMob){mob.style.display='flex';mob.setAttribute('aria-hidden','false');buildDots();goTo(slide,false);}
+  else{mob.style.display='none';mob.setAttribute('aria-hidden','true');grid.scrollLeft=0;}
+}
+function buildDots(){
+  var dc=document.getElementById('ds-svcDots');dc.innerHTML='';
+  CARDS.forEach(function(_,i){
+    var b=document.createElement('button');b.className='ds-svc-dot'+(i===slide?' on':'');
+    b.setAttribute('aria-label','Service '+(i+1));b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',i===slide?'true':'false');
+    b.addEventListener('click',function(){goTo(i);});dc.appendChild(b);
+  });
+}
+function updateDots(){
+  document.querySelectorAll('.ds-svc-dot').forEach(function(d,i){
+    var on=i===slide;d.classList.toggle('on',on);d.setAttribute('aria-selected',on?'true':'false');
+  });
+}
+function goTo(idx,anim){
+  if(anim===undefined)anim=true;
+  var cards=grid.querySelectorAll('.ds-svc-card');
+  slide=Math.max(0,Math.min(cards.length-1,idx));
+  var tgt=cards[slide];if(!tgt)return;
+  grid.scrollTo({left:tgt.offsetLeft-20,behavior:anim?'smooth':'auto'});updateDots();
+}
+grid.addEventListener('scroll',function(){
+  if(!isMob)return;clearTimeout(scrollTm);
+  scrollTm=setTimeout(function(){
+    var cards=[].slice.call(grid.querySelectorAll('.ds-svc-card'));
+    var sl=grid.scrollLeft+20,best=0,minD=Infinity;
+    cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft-sl);if(d<minD){minD=d;best=i;}});
+    if(best!==slide){slide=best;updateDots();}
+  },45);
+},{passive:true});
+document.getElementById('ds-svcPrev').addEventListener('click',function(){goTo(slide-1);});
+document.getElementById('ds-svcNext').addEventListener('click',function(){goTo(slide+1);});
+document.addEventListener('keydown',function(e){
+  if(!isMob)return;if(e.key==='ArrowLeft')goTo(slide-1);if(e.key==='ArrowRight')goTo(slide+1);
+});
+checkMob();
+window.addEventListener('resize',function(){checkMob();resizeBg();buildStars();});
+
+})();
+</script>
+
+  <script>
+  /* ── CURSOR ──────────────────────────────────────────────── */
+  const cDot  = document.getElementById('cDot');
+  const cRing = document.getElementById('cRing');
+  let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cDot.style.left = mx+'px'; cDot.style.top = my+'px';
+  });
+  (function ring(){ rx+=(mx-rx)*.11; ry+=(my-ry)*.11; cRing.style.left=rx+'px'; cRing.style.top=ry+'px'; requestAnimationFrame(ring); })();
+
+  /* ── HEADER SCROLL ───────────────────────────────────────── */
+  const hdr = document.getElementById('hdr');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 30), {passive:true});
+
+  /* ── MOBILE MENU ─────────────────────────────────────────── */
+  const hbgBtn  = document.getElementById('hbgBtn');
+  const mobMenu = document.getElementById('mobMenu');
+  const mobEls  = mobMenu.querySelectorAll('.mob-lnk,.btn-hdr');
+  let open = false;
+  function openMenu(){
+    open=true; hbgBtn.classList.add('open'); hbgBtn.setAttribute('aria-expanded','true');
+    mobMenu.classList.add('open'); document.body.style.overflow='hidden';
+    mobEls.forEach((el,i)=>{ el.style.cssText='opacity:0;transform:translateY(18px)'; el.setAttribute('tabindex','0'); setTimeout(()=>{ el.style.cssText='opacity:1;transform:translateY(0);transition:opacity .4s,transform .4s'; },90+i*65); });
+  }
+  function closeMenu(){
+    open=false; hbgBtn.classList.remove('open'); hbgBtn.setAttribute('aria-expanded','false');
+    mobMenu.style.opacity='0'; setTimeout(()=>{ mobMenu.classList.remove('open'); mobMenu.style.opacity=''; document.body.style.overflow=''; },350);
+    mobEls.forEach(el=>el.setAttribute('tabindex','-1'));
+  }
+  hbgBtn.addEventListener('click',()=>open?closeMenu():openMenu());
+  mobEls.forEach(l=>l.addEventListener('click',closeMenu));
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&open) closeMenu(); });
+
+  /* ================================================================
+     THREE.JS — FULL-BLEED IMMERSIVE ARCHITECTURAL INTERIOR
+     Camera sits INSIDE the space — the 3D IS the background
+  ================================================================ */
+  (function buildScene(){
+    const stage = document.getElementById('stage');
+    const W = () => stage.clientWidth;
+    const H = () => stage.clientHeight;
+
+    /* Renderer */
+    const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, powerPreference:'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(W(), H());
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x050402, 0.036);
+
+    /* Camera — inside the architectural space */
+    const camera = new THREE.PerspectiveCamera(62, W()/H(), 0.1, 130);
+    camera.position.set(0, 0.5, 6.0);
+    camera.lookAt(0, 0.2, 0);
+
+    const G  = 0xC9A45C;
+    const GD = 0x7a5e2a;
+
+    /* ── MATERIAL HELPERS ───────────────────────────────────── */
+    const mG   = (ei=.22) => new THREE.MeshStandardMaterial({ color:G, metalness:.95, roughness:.1, emissive:G, emissiveIntensity:ei });
+    const mD   = (c=0x0e0d0a,m=.4,r=.75) => new THREE.MeshStandardMaterial({ color:c, metalness:m, roughness:r });
+    const mGls = (op=.09) => new THREE.MeshPhysicalMaterial({ color:0xd4a84a, metalness:.02, roughness:0, transmission:.97, transparent:true, opacity:op, side:THREE.DoubleSide, depthWrite:false });
+    const mGlw = (ei=1.4) => new THREE.MeshStandardMaterial({ color:G, emissive:G, emissiveIntensity:ei, transparent:true, opacity:.38 });
+    const mWall= (c=0x0a0908) => new THREE.MeshStandardMaterial({ color:c, metalness:.08, roughness:.92, side:THREE.DoubleSide });
+
+    function edg(geo,col=G,op=.65){
+      return new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));
+    }
+    function ln(ax,ay,az,bx,by,bz,col=G,op=.5){
+      const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ax,ay,az),new THREE.Vector3(bx,by,bz)]);
+      return new THREE.Line(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));
+    }
+
+    /* Master group — mouse parallax applied here */
+    const world = new THREE.Group();
+    scene.add(world);
+
+    /* ============================================================
+       1. ROOM SHELL — floor, walls, ceiling wrap the viewport
+    ============================================================ */
+    const shell = new THREE.Group();
+
+    // Floor — dark polished stone
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30,26), mD(0x070604,.6,.45));
+    floor.rotation.x=-Math.PI/2; floor.position.y=-3.0; floor.receiveShadow=true;
+    shell.add(floor);
+
+    // Inlaid gold floor strips
+    [-3.8,-1.3,1.3,3.8].forEach(x=>{
+      const s=new THREE.Mesh(new THREE.PlaneGeometry(.04,24),mG(.05));
+      s.rotation.x=-Math.PI/2; s.position.set(x,-2.98,0); shell.add(s);
+      const g=new THREE.Mesh(new THREE.PlaneGeometry(.012,24),mGlw(.9));
+      g.rotation.x=-Math.PI/2; g.position.set(x,-2.97,0); shell.add(g);
+    });
+
+    // Ceiling
+    const ceil=new THREE.Mesh(new THREE.PlaneGeometry(30,26),mWall(0x060504));
+    ceil.rotation.x=Math.PI/2; ceil.position.y=5.2; ceil.receiveShadow=true; shell.add(ceil);
+
+    // Ceiling coffer grid
+    for(let x=-6;x<=6;x+=2){ const b=new THREE.Mesh(new THREE.BoxGeometry(.04,.06,24),mG(.08)); b.position.set(x,5.17,0); shell.add(b); }
+    for(let z=-9;z<=9;z+=2){ const b=new THREE.Mesh(new THREE.BoxGeometry(24,.06,.04),mG(.08)); b.position.set(0,5.17,z); shell.add(b); }
+
+    // Ceiling medallion
+    const med=new THREE.Mesh(new THREE.TorusGeometry(1.9,.032,14,90),mG(.18));
+    med.rotation.x=Math.PI/2; med.position.set(0,5.16,-2); shell.add(med);
+    const med2=new THREE.Mesh(new THREE.TorusGeometry(1.2,.018,12,70),mG(.1));
+    med2.rotation.x=Math.PI/2; med2.position.set(0,5.16,-2); shell.add(med2);
+
+    // Walls
+    const leftW=new THREE.Mesh(new THREE.PlaneGeometry(24,9.5),mWall(0x0a0908));
+    leftW.rotation.y=Math.PI/2; leftW.position.set(-8,1.1,0); leftW.receiveShadow=true; shell.add(leftW);
+    const rightW=new THREE.Mesh(new THREE.PlaneGeometry(24,9.5),mWall(0x090807));
+    rightW.rotation.y=-Math.PI/2; rightW.position.set(8,1.1,0); rightW.receiveShadow=true; shell.add(rightW);
+    const backW=new THREE.Mesh(new THREE.PlaneGeometry(18,9.5),mWall(0x0b0a08));
+    backW.position.set(0,1.1,-12); backW.receiveShadow=true; shell.add(backW);
+
+    // Wall grid lines (back wall)
+    for(let x=-8;x<=8;x+=1.5){ const v=new THREE.Mesh(new THREE.PlaneGeometry(.004,9),new THREE.MeshBasicMaterial({color:GD,transparent:true,opacity:.1,side:THREE.DoubleSide})); v.position.set(x,1,-11.97); shell.add(v); }
+    for(let y=-3;y<=5;y+=1.4){ const h=new THREE.Mesh(new THREE.PlaneGeometry(17.8,.004),new THREE.MeshBasicMaterial({color:GD,transparent:true,opacity:.08,side:THREE.DoubleSide})); h.position.set(0,y,-11.97); shell.add(h); }
+
+    // Wainscoting panels on side walls
+    [-7.92,7.92].forEach((wx,si)=>{
+      for(let z=-9;z<=9;z+=2.8){
+        const p=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.0),mWall(0x0d0c09));
+        p.rotation.y=si===0?Math.PI/2:-Math.PI/2; p.position.set(wx,-.4,z); shell.add(p);
+        const pe=edg(new THREE.PlaneGeometry(2.4,2.0),GD,.2);
+        pe.rotation.y=si===0?Math.PI/2:-Math.PI/2; pe.position.set(wx+(si===0?.015:-.015),-.4,z); shell.add(pe);
+      }
+    });
+
+    world.add(shell);
+
+    /* ============================================================
+       2. GLASS PARTITION WALL — dramatic angled feature
+    ============================================================ */
+    const partG=new THREE.Group();
+
+    // Main angled partition
+    const mainGls=new THREE.Mesh(new THREE.PlaneGeometry(15,9.5),mGls(.065));
+    mainGls.rotation.y=.17; mainGls.position.set(0,.2,-2.8); partG.add(mainGls);
+    const partEdge1 = edg(new THREE.PlaneGeometry(15,9.5),G,.32);
+    partEdge1.rotation.y = .17; partEdge1.position.set(0,.2,-2.8);
+    partG.add(partEdge1);
+
+    // Horizontal rails
+    [-1.8,0,1.8].forEach(y=>{
+      const r=new THREE.Mesh(new THREE.BoxGeometry(14.8,.02,.02),mG(.1));
+      r.rotation.y=.17; r.position.set(0,y+.2,-2.8); partG.add(r);
+    });
+    // Vertical mullions
+    [-4.5,-1.5,1.5,4.5].forEach(x=>{
+      const m=new THREE.Mesh(new THREE.BoxGeometry(.02,9.2,.02),mG(.1));
+      m.rotation.y=.17; m.position.set(x,.2,-2.8); partG.add(m);
+    });
+
+    // Second panel (opposite angle, deeper)
+    const gls2=new THREE.Mesh(new THREE.PlaneGeometry(11,8),mGls(.05));
+    gls2.rotation.y=-.24; gls2.position.set(2.5,.3,-6.5); partG.add(gls2);
+    const partEdge2 = edg(new THREE.PlaneGeometry(11,8),G,.25);
+    partEdge2.rotation.y = -.24; partEdge2.position.set(2.5,.3,-6.5);
+    partG.add(partEdge2);
+
+    world.add(partG);
+
+    /* ============================================================
+       3. ARCHITECTURAL COLUMNS — run full depth
+    ============================================================ */
+    const colG=new THREE.Group();
+    [[-6,-1.5],[-6,-5.5],[-6,-9.5],[6,-1.5],[6,-5.5],[6,-9.5]].forEach(([cx,cz])=>{
+      const base=new THREE.Mesh(new THREE.BoxGeometry(.52,.22,.52),mD(0x1a1810,.5,.6));
+      base.position.set(cx,-2.9,cz); colG.add(base);
+      const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.13,.155,8.2,32),mD(0x141210,.45,.7));
+      shaft.position.set(cx,1.1,cz); shaft.castShadow=true; colG.add(shaft);
+      colG.add(edg(new THREE.CylinderGeometry(.13,.155,8.2,32),GD,.18).translateX(cx).translateY(1.1).translateZ(cz));
+      const cap=new THREE.Mesh(new THREE.BoxGeometry(.56,.18,.56),mD(0x1c1a15,.5,.6));
+      cap.position.set(cx,5.18,cz); colG.add(cap);
+      colG.add(edg(new THREE.BoxGeometry(.56,.18,.56),G,.3).translateX(cx).translateY(5.18).translateZ(cz));
+      const collar=new THREE.Mesh(new THREE.TorusGeometry(.17,.009,8,44),mG(.22));
+      collar.rotation.x=Math.PI/2; collar.position.set(cx,.5,cz); colG.add(collar);
+    });
+    world.add(colG);
+
+    /* ============================================================
+       4. PENDANT LIGHTING — full-width ceiling array
+    ============================================================ */
+    const pendG=new THREE.Group();
+    [[-4.5,-3.5],[-4.5,-8],[0,-2.5],[0,-7],[0,-11],[4.5,-3.5],[4.5,-8]].forEach(([px,pz],i)=>{
+      const rod=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,2.4,8),mG(.07));
+      rod.position.set(px,4.0,pz); pendG.add(rod);
+      const disc=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.12,32),mD(0x1a1810,.55,.35));
+      disc.position.set(px,2.8,pz); pendG.add(disc);
+      pendG.add(edg(new THREE.CylinderGeometry(.24,.3,.12,32),G,.38).translateX(px).translateY(2.8).translateZ(pz));
+      const pL=new THREE.PointLight(G,.9+i*.04,5.5);
+      pL.position.set(px,2.65,pz); pendG.add(pL);
+      const gs=new THREE.Mesh(new THREE.SphereGeometry(.058,16,16),new THREE.MeshStandardMaterial({color:G,emissive:G,emissiveIntensity:2.0,transparent:true,opacity:.9}));
+      gs.position.set(px,2.72,pz); pendG.add(gs);
+    });
+    world.add(pendG);
+
+    /* ============================================================
+       5. FURNITURE — scattered full-width
+    ============================================================ */
+    const furG=new THREE.Group();
+
+    // Long reception desk (left)
+    const desk=new THREE.Mesh(new THREE.BoxGeometry(5,.1,1.3),mD(0x1a1814,.5,.55));
+    desk.position.set(-4.2,-1.15,-1.2); desk.castShadow=true; furG.add(desk);
+    furG.add(edg(new THREE.BoxGeometry(5,.1,1.3),G,.38).translateX(-4.2).translateY(-1.15).translateZ(-1.2));
+    const dFront=new THREE.Mesh(new THREE.BoxGeometry(5,1.7,.06),mD(0x141210,.35,.85));
+    dFront.position.set(-4.2,-2.0,-1.82); furG.add(dFront);
+    furG.add(edg(new THREE.BoxGeometry(5,1.7,.06),GD,.2).translateX(-4.2).translateY(-2.0).translateZ(-1.82));
+
+    // Display shelving (right)
+    const shelfBack=new THREE.Mesh(new THREE.BoxGeometry(.1,5.8,1.8),mD(0x1c1a14,.4,.7));
+    shelfBack.position.set(6.2,-.2,-4.0); furG.add(shelfBack);
+    [-.9,.3,1.5,2.7].forEach(sy=>{
+      const sl=new THREE.Mesh(new THREE.BoxGeometry(.12,.045,1.78),mD(0x221e15,.5,.55));
+      sl.position.set(6.19,sy,-4.0); furG.add(sl);
+      furG.add(edg(new THREE.BoxGeometry(.12,.045,1.78),GD,.2).translateX(6.19).translateY(sy).translateZ(-4.0));
+    });
+
+    // Centre coffee table
+    const ct=new THREE.Mesh(new THREE.BoxGeometry(2.4,.075,1.2),mD(0x1a1710,.55,.4));
+    ct.position.set(2.3,-1.55,.6); ct.castShadow=true; furG.add(ct);
+    furG.add(edg(new THREE.BoxGeometry(2.4,.075,1.2),G,.42).translateX(2.3).translateY(-1.55).translateZ(.6));
+    [[-1.1,.52],[-1.1,-.52],[1.1,.52],[1.1,-.52]].forEach(([lx,lz])=>{
+      const lg=new THREE.Mesh(new THREE.BoxGeometry(.045,1.0,.045),mG(.05));
+      lg.position.set(2.3+lx,-2.1,.6+lz); furG.add(lg);
+    });
+
+    // Lounge sofa
+    const sof=new THREE.Mesh(new THREE.BoxGeometry(3.0,.58,.95),mD(0x111010,.2,.9));
+    sof.position.set(2.3,-2.16,1.9); sof.castShadow=true; furG.add(sof);
+    furG.add(edg(new THREE.BoxGeometry(3.0,.58,.95),G,.28).translateX(2.3).translateY(-2.16).translateZ(1.9));
+    const sofB=new THREE.Mesh(new THREE.BoxGeometry(3.0,.72,.13),mD(0x0f0e0d,.2,.9));
+    sofB.position.set(2.3,-1.8,1.42); furG.add(sofB);
+
+    // Pedestal sculpture (centre-back)
+    const ped=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,1.3,32),mD(0x1e1c16,.55,.5));
+    ped.position.set(-1.2,-2.35,-5.0); ped.castShadow=true; furG.add(ped);
+    furG.add(edg(new THREE.CylinderGeometry(.24,.3,1.3,32),G,.35).translateX(-1.2).translateY(-2.35).translateZ(-5));
+    const pedObj=new THREE.Mesh(new THREE.OctahedronGeometry(.3,0),new THREE.MeshPhysicalMaterial({
+      color:G,metalness:.85,roughness:.05,transmission:.35,transparent:true,opacity:.9,emissive:G,emissiveIntensity:.22
+    }));
+    pedObj.position.set(-1.2,-1.5,-5); furG.add(pedObj);
+    furG.add(edg(new THREE.OctahedronGeometry(.3,0),G,.62).translateX(-1.2).translateY(-1.5).translateZ(-5));
+
+    // Back-wall art frames
+    [[-5.5,1.8,-11.85],[-2.2,1.8,-11.85],[1.2,1.8,-11.85],[4.6,1.8,-11.85]].forEach(([fx,fy,fz])=>{
+      furG.add(edg(new THREE.PlaneGeometry(2.2,2.8),G,.45).translateX(fx).translateY(fy).translateZ(fz));
+      furG.add(edg(new THREE.PlaneGeometry(1.75,2.35),GD,.28).translateX(fx).translateY(fy).translateZ(fz+.02));
+    });
+
+    // Floor lamp
+    const fLamp=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,3.4,8),mG(.08));
+    fLamp.position.set(-5.8,.3,1.2); furG.add(fLamp);
+    const fShade=new THREE.Mesh(new THREE.CylinderGeometry(.26,.34,.14,32),mD(0x1a1610,.3,.7));
+    fShade.position.set(-5.8,2.1,1.2); furG.add(fShade);
+    furG.add(edg(new THREE.CylinderGeometry(.26,.34,.14,32),G,.4).translateX(-5.8).translateY(2.1).translateZ(1.2));
+    const fLL=new THREE.PointLight(G,1.2,6); fLL.position.set(-5.8,1.9,1.2); furG.add(fLL);
+
+    world.add(furG);
+
+    /* ============================================================
+       6. SCATTERED GLASS PANELS — across full width
+    ============================================================ */
+    const glG=new THREE.Group();
+    [
+      [-5.5,1.0,-1.8, .52,2.0,4.5,.08],
+      [-2.8,.5,-4.0,  .18,2.6,3.8,.07],
+      [ 0.0,1.2,-8.0, 0.0,6.0,4.5,.055],
+      [ 3.0,.2,-2.0, -.32,2.2,4.0,.08],
+      [ 6.0,.8,-3.0, -.55,1.8,3.8,.065],
+      [-7.0,.0,-6.0,  .65,1.4,3.2,.06],
+    ].forEach(([px,py,pz,ry,pw,ph,op])=>{
+      const pGeo=new THREE.PlaneGeometry(pw,ph);
+      const g=new THREE.Mesh(pGeo,mGls(op));
+      g.rotation.y=ry; g.position.set(px,py,pz); glG.add(g);
+      const f=edg(pGeo,G,.45); f.rotation.y=ry; f.position.set(px,py,pz); glG.add(f);
+      const fi=edg(new THREE.PlaneGeometry(pw-.16,ph-.16),GD,.26); fi.rotation.y=ry; fi.position.set(px,py,pz); glG.add(fi);
+      const cR=Math.cos(ry),sR=Math.sin(ry);
+      [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy])=>{
+        const cd=new THREE.Mesh(new THREE.SphereGeometry(.042,10,10),mG(.42));
+        cd.position.set(px+cR*sx*(pw/2),py+sy*(ph/2),pz+sR*sx*(pw/2)); glG.add(cd);
+      });
+    });
+    world.add(glG);
+
+    /* ============================================================
+       7. VERTICAL GOLD PILLARS WITH GLOW
+    ============================================================ */
+    const pilG=new THREE.Group();
+    [-7.2,-4.2,-1.5,1.5,4.2,7.2].forEach((px,i)=>{
+      const h=5.8+i*.15;
+      const p=new THREE.Mesh(new THREE.BoxGeometry(.028,h,.028),mG(.1));
+      p.position.set(px,.6,-2.0-i*.4); pilG.add(p);
+      const gw=new THREE.Mesh(new THREE.BoxGeometry(.007,h-.2,.007),mGlw(1.1));
+      gw.position.set(px,.6,-2.0-i*.4); pilG.add(gw);
+    });
+    world.add(pilG);
+
+    /* ============================================================
+       8. MEASUREMENT / DIMENSION LINES (full-width)
+    ============================================================ */
+    const measG=new THREE.Group();
+    measG.add(ln(-8,-2.68,-.5,8,-2.68,-.5,G,.42));
+    [-8,-6,-4,-2,0,2,4,6,8].forEach(x=>{ measG.add(ln(x,-2.6,-.5,x,-2.76,-.5,G,.42)); });
+    measG.add(ln(-8.2,-3.1,-.5,-8.2,5.3,-.5,G,.36));
+    [-3,-1.5,0,1.5,3,4.5].forEach(y=>{ measG.add(ln(-8.28,y,-.5,-8.12,y,-.5,G,.36)); });
+    measG.add(ln(8.2,-2.9,.5,8.2,-2.9,-12,G,.3));
+    [0,-2,-4,-6,-8,-10].forEach(z=>{ measG.add(ln(8.12,-2.9,z,8.28,-2.9,z,G,.3)); });
+    [[-8,-2.68,-.5],[8,-2.68,-.5],[-8.2,-3.1,-.5],[-8.2,5.3,-.5]].forEach(p=>{
+      const ep=new THREE.Mesh(new THREE.SphereGeometry(.058,12,12),mG(.55));
+      ep.position.set(...p); measG.add(ep);
+    });
+    world.add(measG);
+
+    /* ============================================================
+       9. GOLD WIREFRAME VOLUMES & FLOATING RINGS
+    ============================================================ */
+    const wireG=new THREE.Group();
+    wireG.add(edg(new THREE.BoxGeometry(14,8.5,16),G,.15));
+    [
+      [-4.0,2.2,-7, 1.8,2.5,.28],
+      [ 4.0,1.8,-5, 1.4,3.0,-.22],
+      [ 0.0,3.5,-3, 3.5,1.0, 0],
+      [-7.0,.6,-4,  1.0,3.5, .6],
+    ].forEach(([px,py,pz,w,h,ry])=>{
+      const wf=edg(new THREE.BoxGeometry(w,h,.025),G,.32); wf.position.set(px,py,pz); wf.rotation.y=ry; wireG.add(wf);
+    });
+    [
+      [-5.0,2.8,-3.5,1.3,0,Math.PI/2],
+      [ 4.5,2.0,-6.0,.95,.32,1.1],
+      [ 0.5,3.8,-9.0,1.7,0,Math.PI/2],
+      [-2.2,.6,-7.0,.75,.6,.9],
+      [ 3.0,4.2,-4.0,.5,0,Math.PI/2],
+    ].forEach(([px,py,pz,r,rz,rx])=>{
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.018,14,100),mG(.14));
+      ring.position.set(px,py,pz); ring.rotation.x=rx; ring.rotation.z=rz; wireG.add(ring);
+    });
+    world.add(wireG);
+
+    /* ============================================================
+       10. FLOOR-PLAN OVERLAY (floating just above floor)
+    ============================================================ */
+    const planG=new THREE.Group();
+    planG.rotation.x=-Math.PI/2; planG.position.set(0,-2.96,0);
+    planG.add(edg(new THREE.PlaneGeometry(15,22),G,.36));
+    [-5,-1.5,1.5,5].forEach(x=>planG.add(ln(x,-11,0,x,11,0,G,.18)));
+    [-7,-2,3].forEach(y=>planG.add(ln(-7.5,y,0,7.5,y,0,G,.16)));
+    [[-5,0,4.5,1.4],[-1.5,2.5,2.8,1.1],[1.5,-1.5,1.0,1.8],[5,3.5,.9,.9],[0,-4.5,2.4,1.0],[-3,-5.5,1.6,1.1]].forEach(([fx,fy,fw,fh])=>{
+      planG.add(edg(new THREE.PlaneGeometry(fw,fh),G,.22).translateX(fx).translateY(fy));
+    });
+    [[-6,-1.5],[-6,-5.5],[-6,-9.5],[6,-1.5],[6,-5.5],[6,-9.5]].forEach(([cx,cz])=>{
+      const pts=[]; for(let a=0;a<=Math.PI*2;a+=.22) pts.push(new THREE.Vector3(Math.cos(a)*.22,Math.sin(a)*.22,0));
+      const cl=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:G,transparent:true,opacity:.28}));
+      cl.position.set(cx,cz,0); planG.add(cl);
+    });
+    world.add(planG);
+
+    /* ============================================================
+       11. PARTICLE SYSTEM — fills the entire 3D space
+    ============================================================ */
+    const pN=480, pP=new Float32Array(pN*3);
+    for(let i=0;i<pN;i++){ pP[i*3]=(Math.random()-.5)*20; pP[i*3+1]=(Math.random()-.5)*11; pP[i*3+2]=(Math.random()-.5)*24-3; }
+    const pGeo=new THREE.BufferGeometry(); pGeo.setAttribute('position',new THREE.BufferAttribute(pP,3));
+    const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:G,size:.026,transparent:true,opacity:.26,sizeAttenuation:true,depthWrite:false}));
+    world.add(particles);
+
+    const pN2=220, pP2=new Float32Array(pN2*3);
+    for(let i=0;i<pN2;i++){ pP2[i*3]=(Math.random()-.5)*18; pP2[i*3+1]=(Math.random()-.5)*10; pP2[i*3+2]=(Math.random()-.5)*20-2; }
+    const pGeo2=new THREE.BufferGeometry(); pGeo2.setAttribute('position',new THREE.BufferAttribute(pP2,3));
+    const particles2=new THREE.Points(pGeo2,new THREE.PointsMaterial({color:0xf5f0e8,size:.011,transparent:true,opacity:.09,sizeAttenuation:true,depthWrite:false}));
+    world.add(particles2);
+
+    // Volumetric light shafts
+    [-3.5,0,3.5].forEach((x,i)=>{
+      const shaft=new THREE.Mesh(new THREE.PlaneGeometry(.4,6.5),new THREE.MeshBasicMaterial({color:G,transparent:true,opacity:.02+i*.003,side:THREE.DoubleSide,depthWrite:false}));
+      shaft.position.set(x,.8,-4-i*1.8); shaft.rotation.y=i*.18; world.add(shaft);
+    });
+
+    /* ============================================================
+       LIGHTING
+    ============================================================ */
+    scene.add(new THREE.AmbientLight(0x180f04,4.0));
+    const keyL=new THREE.PointLight(0xd49030,9,32); keyL.position.set(-5,8,4); keyL.castShadow=true; keyL.shadow.mapSize.setScalar(1024); scene.add(keyL);
+    const fillL=new THREE.PointLight(0x4a5090,4,26); fillL.position.set(8,3,3); scene.add(fillL);
+    const rimL=new THREE.PointLight(0xC9A45C,5.5,18); rimL.position.set(0,-2,-11); scene.add(rimL);
+    const spotL=new THREE.SpotLight(0xf0c880,7,30,Math.PI/5,.5,1.8); spotL.position.set(0,10,1); spotL.target.position.set(0,0,-3); spotL.castShadow=true; spotL.shadow.mapSize.setScalar(1024); scene.add(spotL,spotL.target);
+    const underL = new THREE.PointLight(0x8a6020,2.5,13); underL.position.y = -4; scene.add(underL);
+    const sideL1=new THREE.PointLight(0xC9A45C,3,20); sideL1.position.set(-7,2,-5); scene.add(sideL1);
+    const sideL2=new THREE.PointLight(0x302015,2.5,16); sideL2.position.set(7,2,-5); scene.add(sideL2);
+
+    /* ============================================================
+       MOUSE PARALLAX
+    ============================================================ */
+    let tRY=0,tRX=0,cRY=0,cRX=0,tCX=0,tCY=0,cCX=0,cCY=0;
+    document.addEventListener('mousemove',e=>{
+      const nx=(e.clientX/innerWidth -.5)*2;
+      const ny=(e.clientY/innerHeight-.5)*2;
+      tRY=nx*.09; tRX=-ny*.055;
+      tCX=nx*.38; tCY=-ny*.22;
+    });
+
+    /* ============================================================
+       RESIZE
+    ============================================================ */
+    window.addEventListener('resize',()=>{
+      camera.aspect=W()/H(); camera.updateProjectionMatrix(); renderer.setSize(W(),H());
+    });
+
+    /* ============================================================
+       ANIMATION LOOP
+    ============================================================ */
+    const clock=new THREE.Clock();
+    function animate(){
+      requestAnimationFrame(animate);
+      const t=clock.getElapsedTime();
+
+      // Mouse parallax
+      cRY+=(tRY-cRY)*.03; cRX+=(tRX-cRX)*.03;
+      cCX+=(tCX-cCX)*.026; cCY+=(tCY-cCY)*.026;
+      world.rotation.y=cRY; world.rotation.x=cRX;
+
+      // Camera breathing inside the room
+      camera.position.x=cCX*.28+Math.sin(t*.14)*.07;
+      camera.position.y=0.5+cCY*.18+Math.sin(t*.09)*.04;
+      camera.lookAt(cCX*.12,.2+cCY*.09,0);
+
+      // Light animation
+      keyL.position.x=-5+Math.sin(t*.15)*2.8;
+      keyL.position.z=4+Math.cos(t*.15)*2.8;
+      rimL.position.x=Math.cos(t*.1)*3;
+
+      // Pendant pulse
+      pendG.children.forEach((c,i)=>{ if(c.isPointLight) c.intensity=.88+Math.sin(t*.85+i*.65)*.18; });
+
+      // Sculpture rotate
+      pedObj.rotation.y=t*.38; pedObj.rotation.x=t*.22;
+
+      // Glass panel breathing
+      glG.children.forEach((c,i)=>{ if(c.material&&c.material.transmission>.5) c.material.opacity=.05+.022*Math.sin(t*.32+i*.75); });
+
+      // Rings rotate
+      wireG.children.forEach((c,i)=>{ if(c.geometry&&c.geometry.type==='TorusGeometry') c.rotation.z+=.003*(i%2?1:-1); });
+
+      // Floor plan hover
+      planG.position.y=-2.96+Math.sin(t*.07)*.014;
+
+      // Particles drift
+      particles.rotation.y=t*.005; particles.rotation.x=t*.002;
+      particles2.rotation.y=-t*.004;
+
+      // Medallion slow spin
+      med.rotation.z=t*.038; med2.rotation.z=-t*.055;
+
+      renderer.render(scene,camera);
+    }
+    animate();
+  })();
+  </script>
+
+</body>
+</html>
