@@ -2117,7 +2117,7 @@
           <div class="ds-proj-vbg" id="ds-projVbg"
                style="background:linear-gradient(148deg,#1c1409,#0d0a05)"></div>
           <img class="ds-proj-vimg" id="ds-projVimg"
-               src="./1.jpeg"
+               src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=80"
                alt="Private Villa Interior project image"
                loading="lazy" decoding="async">
           <div class="ds-proj-vshade" aria-hidden="true"></div>
@@ -2168,7 +2168,740 @@
     </div>
   </div>
 </section>
+<!-- ================================================================
+  FORMA — Section 05: Kundenstimmen
+  Prefix: ds-test- | Deutsch | Luxury Transformer Slider
+================================================================ -->
+<style>
+.ds-test-sect*,.ds-test-sect *::before,.ds-test-sect *::after{box-sizing:border-box;margin:0;padding:0}
+.ds-test-sect{position:relative;background:#050505;overflow:hidden;padding:120px 0 140px;font-family:'Jost',sans-serif}
+.ds-test-sect::before,.ds-test-sect::after{content:'';position:absolute;left:0;right:0;height:1px;z-index:4;background:linear-gradient(90deg,transparent,rgba(200,163,95,.28) 25%,rgba(200,163,95,.58) 50%,rgba(200,163,95,.28) 75%,transparent)}
+.ds-test-sect::before{top:0}.ds-test-sect::after{bottom:0}
 
+/* ── CANVASES ── */
+.ds-test-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ds-test-xcvs{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.ds-test-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(200,163,95,.038) 0%,transparent 65%);transform:translate(-50%,-50%);pointer-events:none;z-index:1;opacity:0;transition:opacity .5s}
+
+/* ── GATE OVERLAY ── */
+.ds-test-gate{position:absolute;inset:0;z-index:55;overflow:hidden;pointer-events:none}
+.ds-test-gate-lb{position:absolute;left:0;right:0;height:64px;background:#000;z-index:5;transition:transform .95s cubic-bezier(.77,0,.18,1)}
+.ds-test-gate-lb-t{top:0}.ds-test-gate-lb-b{bottom:0}
+.ds-test-gate-lb-t.ds-open{transform:translateY(-100%)}.ds-test-gate-lb-b.ds-open{transform:translateY(100%)}
+/* Architectural door panels */
+.ds-test-gate-door{position:absolute;top:0;bottom:0;width:50%;z-index:2;will-change:transform;transition:transform 1.55s cubic-bezier(.86,0,.07,1)}
+.ds-test-gate-door-l{left:0}
+.ds-test-gate-door-r{right:0}
+/* Door surface: column pilasters */
+.ds-test-gate-door::before{content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,transparent 0,transparent 44px,rgba(200,163,95,.04) 44px,rgba(200,163,95,.04) 45.5px),
+    repeating-linear-gradient(90deg,transparent 0,transparent 14px,rgba(200,163,95,.018) 14px,rgba(200,163,95,.018) 14.5px),
+    linear-gradient(170deg,#0c0a07 0%,#050503 55%,#090806 100%)}
+/* Ornamental circular ring on each door */
+.ds-test-gate-door::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;
+  border:1px solid rgba(200,163,95,.1);top:50%;transform:translateY(-50%)}
+.ds-test-gate-door-l::after{right:-10px}
+.ds-test-gate-door-r::after{left:-10px}
+/* Door text decorations */
+.ds-test-gate-door-l .ds-test-gate-txt{position:absolute;bottom:15%;right:8%;
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:300;
+  letter-spacing:.6em;color:rgba(200,163,95,.048);text-transform:uppercase;user-select:none;white-space:nowrap}
+.ds-test-gate-door-l .ds-test-gate-num{position:absolute;top:12%;left:10%;
+  font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,8rem);font-weight:300;
+  color:rgba(200,163,95,.035);line-height:1;user-select:none}
+.ds-test-gate-door-r .ds-test-gate-txt{position:absolute;top:15%;left:8%;
+  font-family:'Jost',sans-serif;font-size:clamp(.75rem,1.8vw,1.1rem);font-weight:200;
+  letter-spacing:.8em;color:rgba(200,163,95,.035);text-transform:uppercase;user-select:none;white-space:nowrap}
+.ds-test-gate-door-r .ds-test-gate-num{position:absolute;bottom:10%;right:10%;
+  font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6rem);font-weight:300;
+  color:rgba(200,163,95,.04);line-height:1;user-select:none}
+/* Inner brackets (pointing to center seam) */
+.ds-test-gate-door-l .ds-test-gate-brk{position:absolute;bottom:-1px;right:-1px;width:36px;height:36px;border-bottom:1px solid rgba(200,163,95,.3);border-right:1px solid rgba(200,163,95,.3)}
+.ds-test-gate-door-r .ds-test-gate-brk{position:absolute;bottom:-1px;left:-1px;width:36px;height:36px;border-bottom:1px solid rgba(200,163,95,.3);border-left:1px solid rgba(200,163,95,.3)}
+/* Open state */
+.ds-test-gate-door-l.ds-open{transform:translateX(-101%)}
+.ds-test-gate-door-r.ds-open{transform:translateX(101%)}
+/* Gold seam */
+.ds-test-gate-seam{position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:2px;z-index:3;
+  background:linear-gradient(to bottom,transparent,rgba(200,163,95,.6) 20%,rgba(200,163,95,1) 50%,rgba(200,163,95,.6) 80%,transparent);
+  transition:opacity .5s,filter .35s,box-shadow .35s}
+.ds-test-gate-seam.ds-flare{filter:brightness(5) blur(1.5px);box-shadow:0 0 35px 14px rgba(200,163,95,.9)}
+.ds-test-gate-seam.ds-gone{opacity:0}
+/* Diamond ornament at seam center */
+.ds-test-gate-diamond{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);
+  width:10px;height:10px;background:#C8A35F;z-index:4;transition:box-shadow .35s,opacity .5s}
+.ds-test-gate-diamond.ds-flare{box-shadow:0 0 50px 30px rgba(200,163,95,.88),0 0 100px 60px rgba(200,163,95,.3)}
+.ds-test-gate-diamond.ds-gone{opacity:0}
+.ds-test-gate-flash{position:absolute;inset:0;z-index:3;
+  background:radial-gradient(ellipse 65% 55% at 50% 50%,rgba(200,163,95,.55),rgba(200,163,95,.18) 40%,transparent 70%);
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.ds-test-gate-flash.ds-show{opacity:1}
+
+/* ── CINEMA REVEAL ── */
+.ds-test-cin-el{opacity:0;transform:translateY(24px);
+  transition:opacity .85s ease var(--cd,0s),transform .85s cubic-bezier(.16,1,.3,1) var(--cd,0s)}
+.ds-test-cin-el.ds-test-show{opacity:1;transform:translateY(0)}
+
+/* ── LAYOUT ── */
+.ds-test-inner{position:relative;z-index:2;max-width:1300px;margin:0 auto;padding:0 48px}
+.ds-test-hd{text-align:center;margin-bottom:68px}
+.ds-test-ey{display:inline-flex;align-items:center;gap:13px;margin-bottom:28px}
+.ds-test-eybar{display:block;width:30px;height:1px;background:#C8A35F}
+.ds-test-eytxt{font-size:10px;font-weight:400;letter-spacing:.38em;text-transform:uppercase;color:#C8A35F}
+.ds-test-ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:300;line-height:1.1;margin:0 0 20px}
+.ds-test-tw{color:#F5F0E8;display:block}
+.ds-test-tg{color:#C8A35F;font-style:italic;display:block}
+.ds-test-sub{font-size:clamp(.8rem,1vw,.92rem);font-weight:300;line-height:1.9;color:#585858;max-width:580px;margin:0 auto}
+
+/* ── SLIDER WRAP ── */
+.ds-test-slider-wrap{position:relative}
+/* Floating decorative dots (positioned by JS) */
+.ds-test-deco{position:absolute;width:5px;height:5px;border-radius:50%;
+  background:rgba(200,163,95,.38);pointer-events:none;z-index:1;
+  animation:ds-test-float 5s ease-in-out infinite}
+.ds-test-deco-ring{position:absolute;width:18px;height:18px;border-radius:50%;
+  border:1px solid rgba(200,163,95,.22);pointer-events:none;z-index:1;
+  animation:ds-test-float 6s ease-in-out infinite}
+@keyframes ds-test-float{0%,100%{transform:translateY(0) rotate(0deg);opacity:.3}50%{transform:translateY(-14px) rotate(45deg);opacity:.75}}
+
+/* ── TESTIMONIAL CARD ── */
+.ds-test-card{
+  position:relative;
+  background:linear-gradient(145deg,rgba(18,15,10,.97),rgba(11,9,7,1));
+  border:1px solid rgba(200,163,95,.15);
+  display:flex;gap:0;overflow:hidden;
+}
+/* Gold frame glow */
+.ds-test-card::before,.ds-test-card::after{content:'';position:absolute;width:22px;height:22px;z-index:5;transition:border-color .5s}
+.ds-test-card::before{top:-1px;left:-1px;border-top:1.5px solid rgba(200,163,95,.65);border-left:1.5px solid rgba(200,163,95,.65)}
+.ds-test-card::after{bottom:-1px;right:-1px;border-bottom:1.5px solid rgba(200,163,95,.65);border-right:1.5px solid rgba(200,163,95,.65)}
+
+/* LEFT: Image column */
+.ds-test-left{flex:0 0 320px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 40px;
+  background:linear-gradient(160deg,rgba(24,18,10,.95),rgba(10,8,5,1))}
+/* Vertical gold rule separating left from right */
+.ds-test-left::after{content:'';position:absolute;top:40px;bottom:40px;right:0;width:1px;
+  background:linear-gradient(to bottom,transparent,rgba(200,163,95,.28) 20%,rgba(200,163,95,.28) 80%,transparent)}
+
+/* Image wrap — the animated component */
+.ds-test-img-wrap{
+  width:148px;height:148px;border-radius:50%;position:relative;flex-shrink:0;
+  border:1.5px solid rgba(200,163,95,.38);
+  box-shadow:0 0 40px rgba(200,163,95,.12),0 0 80px rgba(200,163,95,.04);
+  overflow:hidden;
+  transition:transform .4s cubic-bezier(.6,0,.4,1),opacity .4s ease;
+  will-change:transform,opacity;
+}
+.ds-test-img{width:100%;height:100%;object-fit:cover;display:none}
+.ds-test-img-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(30,22,12,.9),rgba(15,12,8,1));
+  font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:400;color:rgba(200,163,95,.7)}
+
+/* Client info below image */
+.ds-test-client-left{margin-top:22px;text-align:center;
+  transition:transform .32s cubic-bezier(.6,0,.4,1) .08s,opacity .32s ease .08s;
+  will-change:transform,opacity}
+.ds-test-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:#F5F0E8;display:block;margin-bottom:5px}
+.ds-test-role{font-size:9.5px;letter-spacing:.25em;text-transform:uppercase;color:#C8A35F;display:block;margin-bottom:8px}
+.ds-test-proj-tag{display:inline-flex;align-items:center;padding:4px 11px;
+  border:1px solid rgba(200,163,95,.2);font-size:8.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:#5a5a5a;
+  transition:border-color .3s,color .3s;
+  will-change:transform,opacity;
+  transition:transform .3s cubic-bezier(.6,0,.4,1) .12s,opacity .3s ease .12s}
+
+/* RIGHT: Content column */
+.ds-test-right{flex:1;padding:52px 52px 52px 48px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+/* Slide counter top-right */
+.ds-test-counter{position:absolute;top:36px;right:48px;display:flex;align-items:baseline;gap:6px;
+  transition:transform .3s cubic-bezier(.6,0,.4,1),opacity .3s ease;will-change:transform,opacity}
+.ds-test-counter-cur{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:rgba(200,163,95,.45);line-height:1}
+.ds-test-counter-sep{width:24px;height:1px;background:rgba(200,163,95,.25);align-self:center}
+.ds-test-counter-tot{font-size:10px;letter-spacing:.18em;color:#444}
+
+/* Quote icon */
+.ds-test-quote-icon{font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:300;
+  color:rgba(200,163,95,.25);line-height:.7;margin-bottom:8px;display:block;
+  transition:transform .38s cubic-bezier(.6,0,.4,1),opacity .38s ease;will-change:transform,opacity}
+
+/* Stars */
+.ds-test-stars{display:flex;gap:4px;margin-bottom:20px;
+  transition:transform .36s cubic-bezier(.6,0,.4,1) .04s,opacity .36s ease .04s;will-change:transform,opacity}
+.ds-test-star{width:16px;height:16px;fill:#C8A35F}
+
+/* Comment text */
+.ds-test-comment{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,1.5vw,1.25rem);
+  font-weight:400;font-style:italic;line-height:1.7;color:#C0B8A8;margin-bottom:28px;
+  transition:transform .38s cubic-bezier(.6,0,.4,1) .06s,opacity .38s ease .06s;will-change:transform,opacity}
+
+/* Rule */
+.ds-test-rule{width:100%;height:1px;margin-bottom:22px;
+  background:linear-gradient(90deg,rgba(200,163,95,.35),rgba(200,163,95,.06) 60%,transparent)}
+
+/* ── CONTROLS ── */
+.ds-test-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:36px}
+.ds-test-arrow{width:50px;height:50px;border:1px solid rgba(200,163,95,.28);
+  background:rgba(12,11,8,.88);color:#C8A35F;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;transition:border-color .3s,background .3s;outline:none}
+.ds-test-arrow:hover{border-color:rgba(200,163,95,.7);background:rgba(200,163,95,.08)}
+.ds-test-arrow:focus-visible{box-shadow:0 0 0 2px rgba(200,163,95,.4)}
+.ds-test-arrow svg{width:20px;height:20px;stroke-linecap:round;stroke-linejoin:round}
+.ds-test-dots{display:flex;gap:9px;align-items:center}
+.ds-test-dot{width:7px;height:7px;border-radius:50%;background:rgba(200,163,95,.22);
+  border:none;cursor:pointer;padding:0;transition:background .32s,transform .32s;outline:none}
+.ds-test-dot.on{background:#C8A35F;transform:scale(1.42)}
+.ds-test-dot:focus-visible{box-shadow:0 0 0 2px rgba(200,163,95,.5)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.ds-test-inner{padding:0 32px}}
+@media(max-width:900px){
+  .ds-test-card{flex-direction:column}
+  .ds-test-left{flex:none;padding:44px 32px 36px;flex-direction:row;gap:24px;align-items:center}
+  .ds-test-left::after{top:auto;bottom:0;left:40px;right:40px;width:auto;height:1px;background:linear-gradient(90deg,transparent,rgba(200,163,95,.28) 20%,rgba(200,163,95,.28) 80%,transparent)}
+  .ds-test-img-wrap{width:96px;height:96px;flex-shrink:0}
+  .ds-test-client-left{text-align:left;margin-top:0}
+  .ds-test-right{padding:36px 36px 44px}
+  .ds-test-counter{top:20px;right:28px}
+}
+@media(max-width:600px){
+  .ds-test-sect{padding:84px 0 100px}
+  .ds-test-inner{padding:0 18px}
+  .ds-test-left{padding:32px 22px 28px;gap:18px}
+  .ds-test-img-wrap{width:80px;height:80px}
+  .ds-test-right{padding:26px 22px 36px}
+  .ds-test-comment{font-size:1.05rem}
+  .ds-test-quote-icon{font-size:4.5rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .ds-test-cin-el{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+
+<section class="ds-test-sect" id="ds-test-sect" aria-label="Kundenstimmen">
+
+  <!-- GATE OVERLAY -->
+  <div class="ds-test-gate" id="ds-testGate" aria-hidden="true">
+    <div class="ds-test-gate-lb ds-test-gate-lb-t" id="ds-testLbT"></div>
+    <div class="ds-test-gate-lb ds-test-gate-lb-b" id="ds-testLbB"></div>
+    <div class="ds-test-gate-door ds-test-gate-door-l" id="ds-testDoorL">
+      <div class="ds-test-gate-txt">FORMA</div>
+      <div class="ds-test-gate-num">IV</div>
+      <div class="ds-test-gate-brk"></div>
+    </div>
+    <div class="ds-test-gate-door ds-test-gate-door-r" id="ds-testDoorR">
+      <div class="ds-test-gate-txt">KUNDENSTIMMEN</div>
+      <div class="ds-test-gate-num">V</div>
+      <div class="ds-test-gate-brk"></div>
+    </div>
+    <div class="ds-test-gate-seam" id="ds-testSeam"></div>
+    <div class="ds-test-gate-diamond" id="ds-testDiamond"></div>
+    <div class="ds-test-gate-flash" id="ds-testFlash"></div>
+  </div>
+
+  <canvas class="ds-test-bg" id="ds-testBg" aria-hidden="true"></canvas>
+  <div class="ds-test-glow" id="ds-testGlow" aria-hidden="true"></div>
+
+  <div class="ds-test-inner">
+
+    <!-- HEADER -->
+    <header class="ds-test-hd">
+      <div class="ds-test-ey ds-test-cin-el" id="ds-testEy" style="--cd:0s">
+        <span class="ds-test-eybar"></span>
+        <span class="ds-test-eytxt">04 &mdash; Kundenstimmen</span>
+      </div>
+      <h2 class="ds-test-ttl ds-test-cin-el" style="--cd:.14s">
+        <span class="ds-test-tw">Stimmen von Kunden,</span>
+        <em class="ds-test-tg">die R&auml;ume erlebt haben</em>
+      </h2>
+      <p class="ds-test-sub ds-test-cin-el" style="--cd:.28s">
+        Echte Eindr&uuml;cke von Kunden, deren R&auml;ume wir mit Pr&auml;zision,
+        Atmosph&auml;re und ma&szlig;geschneiderter Gestaltung verwandelt haben.
+      </p>
+    </header>
+
+    <!-- SLIDER -->
+    <div class="ds-test-slider-wrap ds-test-cin-el" id="ds-testSliderWrap" style="--cd:.44s">
+
+      <!-- Floating decorations injected by JS -->
+      <div id="ds-testDecos" aria-hidden="true"></div>
+
+      <!-- TESTIMONIAL CARD -->
+      <article class="ds-test-card" id="ds-testCard" aria-live="polite">
+
+        <!-- LEFT: Image + identity -->
+        <div class="ds-test-left">
+          <div class="ds-test-img-wrap" id="ds-testImgWrap">
+            <img class="ds-test-img" id="ds-testImg" alt="" src="">
+            <div class="ds-test-img-fallback" id="ds-testFallback">AM</div>
+          </div>
+          <div class="ds-test-client-left" id="ds-testClientLeft">
+            <span class="ds-test-name" id="ds-testName">Anna M&uuml;ller</span>
+            <span class="ds-test-role" id="ds-testRole">Villa Owner</span>
+            <span class="ds-test-proj-tag" id="ds-testProj">Private Villa Interior</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Quote content -->
+        <div class="ds-test-right">
+          <!-- Slide counter -->
+          <div class="ds-test-counter" id="ds-testCounter">
+            <span class="ds-test-counter-cur" id="ds-testCountCur">01</span>
+            <span class="ds-test-counter-sep" aria-hidden="true"></span>
+            <span class="ds-test-counter-tot">05</span>
+          </div>
+
+          <!-- Quote icon -->
+          <span class="ds-test-quote-icon" id="ds-testQuoteIcon" aria-hidden="true">&#8222;</span>
+
+          <!-- Stars -->
+          <div class="ds-test-stars" id="ds-testStars" aria-label="5 von 5 Sterne">
+            <!-- injected by JS -->
+          </div>
+
+          <!-- Comment -->
+          <p class="ds-test-comment" id="ds-testComment">&bdquo;Forma hat unser Haus nicht nur gestaltet, sondern in einen Ort verwandelt, der sich ruhig, elegant und vollkommen pers&ouml;nlich anf&uuml;hlt.&ldquo;</p>
+
+          <!-- Rule -->
+          <div class="ds-test-rule" aria-hidden="true"></div>
+        </div>
+
+      </article>
+
+      <!-- CONTROLS -->
+      <div class="ds-test-controls">
+        <button class="ds-test-arrow" id="ds-testPrev" aria-label="Vorheriger Kunde">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+            <polyline points="13,3 7,10 13,17"/>
+          </svg>
+        </button>
+        <div class="ds-test-dots" id="ds-testDots" role="tablist" aria-label="Kundenstimmen"></div>
+        <button class="ds-test-arrow" id="ds-testNext" aria-label="N&auml;chster Kunde">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
+            <polyline points="7,3 13,10 7,17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<canvas class="ds-test-xcvs" id="ds-testXcvs" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+'use strict';
+
+/* ================================================================
+   TESTIMONIAL DATA
+================================================================ */
+var TESTS=[
+  {name:'Anna M\u00fcller',role:'Villa Owner',proj:'Private Villa Interior',img:'./client1.jpg',
+   comment:'\u201eForma hat unser Haus nicht nur gestaltet, sondern in einen Ort verwandelt, der sich ruhig, elegant und vollkommen pers\u00f6nlich anf\u00fchlt.\u201c'},
+  {name:'Markus Schneider',role:'Restaurant Founder',proj:'Fine Dining Restaurant',img:'./client2.jpg',
+   comment:'\u201eDas Lichtkonzept, die Materialien und die Raumf\u00fchrung haben die gesamte Atmosph\u00e4re unseres Restaurants ver\u00e4ndert.\u201c'},
+  {name:'Lena Hoffmann',role:'Boutique Owner',proj:'Boutique Retail Store',img:'./client3.jpg',
+   comment:'\u201eUnsere Boutique wirkt heute wie eine Marke, die man betreten kann. Jeder Bereich erz\u00e4hlt dieselbe Geschichte.\u201c'},
+  {name:'Daniel Weber',role:'Office Director',proj:'Executive Office',img:'./client4.jpg',
+   comment:'\u201eDas neue Office ist repr\u00e4sentativ, funktional und hochwertig. Kunden sp\u00fcren sofort den Unterschied.\u201c'},
+  {name:'Sophie Klein',role:'Caf\u00e9 Owner',proj:'Caf\u00e9 Concept Design',img:'./client5.jpg',
+   comment:'\u201eDas Caf\u00e9 f\u00fchlt sich warm, modern und unverwechselbar an. Genau die Atmosph\u00e4re, die wir gesucht haben.\u201c'}
+];
+
+var cur=0, isAnim=false, autoT=null;
+var reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ── STAR SVG ── */
+function starSvg(){
+  var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ds-test-star');
+  var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d','M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z');
+  s.appendChild(p);return s;
+}
+
+/* BUILD STARS */
+var starsEl=document.getElementById('ds-testStars');
+for(var i=0;i<5;i++) starsEl.appendChild(starSvg());
+
+/* BUILD DOTS */
+var dotsEl=document.getElementById('ds-testDots');
+TESTS.forEach(function(_,i){
+  var b=document.createElement('button');
+  b.className='ds-test-dot'+(i===0?' on':'');
+  b.setAttribute('aria-label','Kundenstimme '+(i+1));
+  b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0?'true':'false');
+  b.addEventListener('click',function(){if(!isAnim)goTo(i);});
+  dotsEl.appendChild(b);
+});
+
+/* FLOATING DECORATIONS */
+var decoWrap=document.getElementById('ds-testDecos');
+var rng=[
+  {top:'8%',left:'5%',d:0},{top:'15%',right:'4%',d:1.2},{top:'72%',left:'3%',d:2.4},
+  {top:'85%',right:'6%',d:0.8},{top:'45%',left:'2%',d:3},{top:'55%',right:'3%',d:1.8},
+  {top:'28%',left:'8%',d:2},{top:'65%',right:'8%',d:0.4}
+];
+rng.forEach(function(pos,i){
+  var el=document.createElement('div');
+  el.className=i%2===0?'ds-test-deco':'ds-test-deco-ring';
+  if(pos.top) el.style.top=pos.top;if(pos.left) el.style.left=pos.left;
+  if(pos.right) el.style.right=pos.right;
+  el.style.animationDelay=pos.d+'s';
+  decoWrap.appendChild(el);
+});
+
+/* ── ELEMENTS ── */
+function getEls(){
+  return{
+    imgWrap:  document.getElementById('ds-testImgWrap'),
+    img:      document.getElementById('ds-testImg'),
+    fallback: document.getElementById('ds-testFallback'),
+    clientL:  document.getElementById('ds-testClientLeft'),
+    name:     document.getElementById('ds-testName'),
+    role:     document.getElementById('ds-testRole'),
+    proj:     document.getElementById('ds-testProj'),
+    quote:    document.getElementById('ds-testQuoteIcon'),
+    stars:    document.getElementById('ds-testStars'),
+    comment:  document.getElementById('ds-testComment'),
+    counter:  document.getElementById('ds-testCounter'),
+    countCur: document.getElementById('ds-testCountCur')
+  };
+}
+
+/* ── TRANSFORMER: DISASSEMBLE ── */
+var DISASM={
+  imgWrap: {x:-90,y:-28,r:-10,s:.78,d:0},
+  clientL: {x:-55,y:0,r:0,s:1,d:60},
+  quote:   {x:75,y:-40,r:22,s:1.18,d:20},
+  stars:   {x:0,y:-55,r:6,s:.6,d:40},
+  comment: {x:0,y:45,r:0,s:.96,d:60},
+  counter: {x:0,y:-28,r:0,s:1,d:0}
+};
+
+function applyTx(el,x,y,r,s,op){
+  el.style.transform='translateX('+x+'px) translateY('+y+'px) rotate('+r+'deg) scale('+s+')';
+  el.style.opacity=op;
+}
+function resetTx(el){el.style.transform='';el.style.opacity='1';}
+
+function disassemble(onDone){
+  var e=getEls();
+  var dur=reduced?0:400;
+
+  function setTr(el,delay){
+    el.style.transition=
+      'transform '+(dur)+'ms cubic-bezier(.6,0,.4,1) '+delay+'ms,'+
+      'opacity '+(dur)+'ms ease '+delay+'ms';
+  }
+
+  Object.keys(DISASM).forEach(function(k){
+    if(!e[k])return;
+    setTr(e[k],DISASM[k].d);
+    applyTx(e[k],DISASM[k].x,DISASM[k].y,DISASM[k].r,DISASM[k].s,'0');
+  });
+
+  setTimeout(onDone,dur+40);
+}
+
+function assemble(){
+  var e=getEls();
+  var dur=reduced?0:600;
+
+  /* Instant: place elements at starting positions */
+  Object.keys(DISASM).forEach(function(k){
+    if(!e[k])return;
+    e[k].style.transition='none';
+    applyTx(e[k],DISASM[k].x,DISASM[k].y,DISASM[k].r,DISASM[k].s,'0');
+  });
+
+  /* Double RAF: apply transitions + reset to natural position with stagger */
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      var keys=Object.keys(DISASM);
+      keys.forEach(function(k,i){
+        if(!e[k])return;
+        var delay=reduced?0:i*72;
+        e[k].style.transition=
+          'transform '+dur+'ms cubic-bezier(.16,1,.3,1) '+delay+'ms,'+
+          'opacity '+(dur-50)+'ms ease '+delay+'ms';
+        resetTx(e[k]);
+      });
+    });
+  });
+}
+
+/* ── UPDATE CONTENT ── */
+function applySlide(idx){
+  var t=TESTS[idx];
+  var e=getEls();
+
+  /* Image */
+  var initials=t.name.split(' ').map(function(n){return n[0];}).join('').slice(0,2);
+  e.fallback.textContent=initials;
+  e.img.alt=t.name;
+  e.img.style.display='none';
+  e.fallback.style.display='flex';
+  e.img.onload=function(){e.img.style.display='block';e.fallback.style.display='none';};
+  e.img.onerror=function(){e.img.style.display='none';e.fallback.style.display='flex';};
+  e.img.src=t.img+'?v='+idx;
+
+  /* Text */
+  e.name.textContent=t.name;
+  e.role.textContent=t.role;
+  e.proj.textContent=t.proj;
+  e.comment.textContent=t.comment;
+
+  /* Counter */
+  var n=String(idx+1).padStart(2,'0');
+  e.countCur.textContent=n;
+
+  /* Dots */
+  document.querySelectorAll('.ds-test-dot').forEach(function(d,i){
+    d.classList.toggle('on',i===idx);
+    d.setAttribute('aria-selected',i===idx?'true':'false');
+  });
+}
+
+/* ── GO TO SLIDE ── */
+function goTo(idx){
+  if(isAnim||idx===cur)return;
+  isAnim=true;
+
+  /* Fire gold dust from card center */
+  var card=document.getElementById('ds-testCard');
+  var r=card.getBoundingClientRect();
+  spawnDust(r.left+r.width/2,r.top+r.height*.4);
+
+  disassemble(function(){
+    cur=idx;
+    applySlide(idx);
+    assemble();
+    setTimeout(function(){isAnim=false;},reduced?50:700);
+  });
+}
+
+/* ARROWS + DOTS */
+document.getElementById('ds-testPrev').addEventListener('click',function(){goTo((cur-1+TESTS.length)%TESTS.length);});
+document.getElementById('ds-testNext').addEventListener('click',function(){goTo((cur+1)%TESTS.length);});
+
+/* AUTOPLAY */
+function startAuto(){autoT=setInterval(function(){if(!isAnim)goTo((cur+1)%TESTS.length);},6000);}
+function stopAuto(){clearInterval(autoT);autoT=null;}
+
+var wrap=document.getElementById('ds-testSliderWrap');
+wrap.addEventListener('mouseenter',stopAuto);
+wrap.addEventListener('mouseleave',startAuto);
+wrap.addEventListener('focusin',stopAuto);
+wrap.addEventListener('focusout',startAuto);
+
+/* KEYBOARD */
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('ds-test-sect').matches(':focus-within'))return;
+  if(e.key==='ArrowLeft')goTo((cur-1+TESTS.length)%TESTS.length);
+  if(e.key==='ArrowRight')goTo((cur+1)%TESTS.length);
+});
+
+/* SWIPE */
+var tx0=0,ty0=0;
+wrap.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;},{passive:true});
+wrap.addEventListener('touchend',function(e){
+  var dx=tx0-e.changedTouches[0].clientX,dy=Math.abs(ty0-e.changedTouches[0].clientY);
+  if(Math.abs(dx)>50&&dy<60){dx>0?goTo((cur+1)%TESTS.length):goTo((cur-1+TESTS.length)%TESTS.length);}
+},{passive:true});
+
+/* ── GATE REVEAL ── */
+var gatePlayed=false;
+function showImmediate(){
+  document.getElementById('ds-testGate').style.display='none';
+  document.querySelectorAll('#ds-test-sect .ds-test-cin-el').forEach(function(el){el.classList.add('ds-test-show');});
+  applySlide(0);startAuto();
+}
+function runGate(){
+  var lbT=document.getElementById('ds-testLbT'),lbB=document.getElementById('ds-testLbB');
+  var dL=document.getElementById('ds-testDoorL'),dR=document.getElementById('ds-testDoorR');
+  var seam=document.getElementById('ds-testSeam'),dia=document.getElementById('ds-testDiamond');
+  var flash=document.getElementById('ds-testFlash'),gate=document.getElementById('ds-testGate');
+
+  requestAnimationFrame(function(){lbT.classList.add('ds-open');lbB.classList.add('ds-open');});
+  setTimeout(function(){seam.classList.add('ds-flare');dia.classList.add('ds-flare');},520);
+  setTimeout(function(){
+    flash.classList.add('ds-show');
+    setTimeout(function(){flash.classList.remove('ds-show');},380);
+    seam.classList.remove('ds-flare');dia.classList.remove('ds-flare');
+    seam.classList.add('ds-gone');dia.classList.add('ds-gone');
+    dL.classList.add('ds-open');dR.classList.add('ds-open');
+  },780);
+
+  /* Stagger header reveal */
+  var d=1250;
+  document.querySelectorAll('#ds-test-sect .ds-test-cin-el').forEach(function(el){
+    (function(dd){setTimeout(function(){el.classList.add('ds-test-show');},dd);})(d);
+    d+=150;
+  });
+
+  /* Assemble first slide after content shows */
+  setTimeout(function(){applySlide(0);assemble();},d+100);
+  setTimeout(function(){gate.style.display='none';startAuto();},5500);
+}
+
+if('IntersectionObserver' in window){
+  var gObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting&&!gatePlayed){
+        gatePlayed=true;
+        reduced?showImmediate():runGate();
+        gObs.disconnect();
+      }
+    });
+  },{threshold:0.12});
+  gObs.observe(document.getElementById('ds-test-sect'));
+} else { showImmediate(); }
+
+/* ── BACKGROUND CANVAS ── */
+var sect=document.getElementById('ds-test-sect');
+var bgCvs=document.getElementById('ds-testBg'),bgCtx=bgCvs.getContext('2d');
+var glowEl=document.getElementById('ds-testGlow');
+var rawX=0,rawY=0,smX=0,smY=0,bgOn=false;
+
+function resizeBg(){bgCvs.width=sect.offsetWidth;bgCvs.height=sect.offsetHeight;}
+resizeBg();
+
+function BStar(init){this.reset(init);}
+BStar.prototype.reset=function(init){
+  var W=bgCvs.width,H=bgCvs.height;
+  this.ox=Math.random()*W;this.oy=init?Math.random()*H:(Math.random()<.5?-8:H+8);
+  this.x=this.ox;this.y=this.oy;this.z=.06+Math.random()*.9;
+  this.bR=.16+this.z*1.8;this.r=this.bR;this.bA=.03+this.z*.48;this.a=this.bA;
+  this.vx=(Math.random()-.5)*(.022+this.z*.09);
+  this.vy=-(.007+Math.random()*(.022+this.z*.055));
+  this.gold=Math.random()<.55;this.twink=Math.random()<.38;
+  this.tp=Math.random()*Math.PI*2;this.ts=.011+Math.random()*.022;this.pf=.28+this.z*1.6;
+};
+BStar.prototype.tick=function(cx,cy){
+  var W=bgCvs.width,H=bgCvs.height;
+  this.ox+=this.vx;this.oy+=this.vy;
+  if(this.oy<-10)this.oy=H+10;if(this.ox<-10)this.ox=W+10;if(this.ox>W+10)this.ox=-10;
+  var dx=(smX-cx)/(cx||1),dy=(smY-cy)/(cy||1);
+  this.x=this.ox+dx*this.pf*20;this.y=this.oy+dy*this.pf*12;
+  if(this.twink){this.tp+=this.ts;var t=Math.sin(this.tp)*.5+.5;this.a=this.bA*(.35+.65*t);this.r=this.bR*(.78+.22*t);}
+};
+BStar.prototype.draw=function(c){
+  c.beginPath();c.arc(this.x,this.y,Math.max(.1,this.r),0,Math.PI*2);
+  c.fillStyle=this.gold?'rgba(200,163,95,'+this.a+')':'rgba(245,240,232,'+(this.a*.58)+')';
+  if(this.z>.55){c.shadowBlur=3+this.z*8;c.shadowColor=this.gold?'rgba(200,163,95,.36)':'rgba(245,240,232,.2)';}
+  c.fill();c.shadowBlur=0;
+};
+
+var isMob=window.innerWidth<768;
+var bStars=[];
+function buildStars(){bStars=[];for(var i=0;i<(isMob?80:140);i++)bStars.push(new BStar(true));}
+buildStars();
+
+function bgLoop(){
+  if(!bgOn){requestAnimationFrame(bgLoop);return;}
+  bgCtx.clearRect(0,0,bgCvs.width,bgCvs.height);
+  smX+=(rawX-smX)*.042;smY+=(rawY-smY)*.042;
+  var cx=bgCvs.width/2,cy=bgCvs.height/2,gs=88;
+  bgCtx.save();bgCtx.strokeStyle='rgba(200,163,95,.02)';bgCtx.lineWidth=.5;
+  for(var x=0;x<bgCvs.width+gs;x+=gs){bgCtx.beginPath();bgCtx.moveTo(x,0);bgCtx.lineTo(x,bgCvs.height);bgCtx.stroke();}
+  for(var y=0;y<bgCvs.height+gs;y+=gs){bgCtx.beginPath();bgCtx.moveTo(0,y);bgCtx.lineTo(bgCvs.width,y);bgCtx.stroke();}
+  bgCtx.restore();
+  for(var i=0;i<bStars.length;i++){bStars[i].tick(cx,cy);bStars[i].draw(bgCtx);}
+  requestAnimationFrame(bgLoop);
+}
+bgLoop();
+
+sect.addEventListener('mousemove',function(e){
+  var r=sect.getBoundingClientRect();rawX=e.clientX-r.left;rawY=e.clientY-r.top;
+  glowEl.style.left=rawX+'px';glowEl.style.top=rawY+'px';glowEl.style.opacity='1';
+});
+sect.addEventListener('mouseleave',function(){glowEl.style.opacity='0';});
+new IntersectionObserver(function(entries){entries.forEach(function(e){bgOn=e.isIntersecting;});},{threshold:0.05}).observe(sect);
+window.addEventListener('resize',function(){resizeBg();buildStars();isMob=window.innerWidth<768;});
+
+/* ── GOLD DUST EXPLOSION ── */
+var xcvs=document.getElementById('ds-testXcvs'),xctx=xcvs.getContext('2d');
+var xDust=[],xRings=[],xRaf=null;
+function rszX(){xcvs.width=window.innerWidth;xcvs.height=window.innerHeight;}
+rszX();window.addEventListener('resize',rszX);
+
+var EPAL=[[200,163,95],[226,192,120],[245,215,148],[212,168,62],[255,238,192],[180,140,68],[238,208,138]];
+
+function EMote(x,y,wave){
+  this.x=x;this.y=y;var a=Math.random()*Math.PI*2;
+  var sp=wave===0?.3+Math.random()*3.5:.08+Math.random()*1.5;
+  this.vx=Math.cos(a)*sp;this.vy=Math.sin(a)*sp*.72-Math.random()*.6;
+  this.life=1;
+  this.dec=wave===0?.007+Math.random()*.013:.003+Math.random()*.008;
+  this.sz=wave===0?.5+Math.random()*3.2:.3+Math.random()*1.8;
+  this.grav=.009+Math.random()*.007;this.drft=(Math.random()-.5)*.022;
+  var c=EPAL[Math.floor(Math.random()*EPAL.length)];
+  this.r=c[0];this.g=c[1];this.b=c[2];
+  this.streak=Math.random()<.18&&wave===0;
+  this.glow=6+Math.random()*16;
+}
+EMote.prototype.step=function(){
+  this.vx+=this.drft;this.vx*=.988;this.vy*=.988;this.vy+=this.grav;
+  this.x+=this.vx;this.y+=this.vy;this.life-=this.dec;this.sz*=.992;
+};
+EMote.prototype.render=function(c){
+  if(this.life<=0)return;var al=Math.pow(this.life,1.75)*.88;c.save();c.globalAlpha=al;
+  if(this.streak){
+    var len=Math.hypot(this.vx,this.vy)*5.5*this.life,ang=Math.atan2(this.vy,this.vx);
+    c.strokeStyle='rgba('+this.r+','+this.g+','+this.b+','+al+')';
+    c.lineWidth=Math.max(.12,this.sz*.3);c.lineCap='round';
+    c.shadowBlur=this.glow;c.shadowColor='rgba('+this.r+','+this.g+','+this.b+',.55)';
+    c.beginPath();c.moveTo(this.x,this.y);c.lineTo(this.x-Math.cos(ang)*len,this.y-Math.sin(ang)*len);c.stroke();
+  }else{
+    c.shadowBlur=this.glow*this.life;c.shadowColor='rgba('+this.r+','+this.g+','+this.b+',.62)';
+    c.fillStyle='rgba('+this.r+','+this.g+','+this.b+','+al+')';
+    c.beginPath();c.arc(this.x,this.y,Math.max(.06,this.sz),0,Math.PI*2);c.fill();
+    if(this.sz>2&&this.life>.5){
+      c.fillStyle='rgba(255,248,215,'+(al*.4)+')';
+      c.beginPath();c.arc(this.x,this.y,this.sz*.3,0,Math.PI*2);c.fill();
+    }
+  }
+  c.restore();
+};
+Object.defineProperty(EMote.prototype,'dead',{get:function(){return this.life<=0||this.sz<.05;}});
+
+function ERing(x,y,r0,spd){this.x=x;this.y=y;this.r=r0||0;this.a=.88;this.spd=spd||4.5;}
+ERing.prototype.step=function(){this.r+=this.spd;this.a-=.048;};
+ERing.prototype.render=function(c){
+  if(this.a<=0)return;c.save();c.globalAlpha=Math.max(0,this.a);
+  c.strokeStyle='rgba(200,163,95,'+this.a+')';c.lineWidth=1.5;
+  c.shadowBlur=20;c.shadowColor='rgba(200,163,95,.65)';
+  c.beginPath();c.arc(this.x,this.y,this.r,0,Math.PI*2);c.stroke();c.restore();
+};
+Object.defineProperty(ERing.prototype,'dead',{get:function(){return this.a<=0;}});
+
+function spawnDust(x,y){
+  /* Primary burst — 120 motes */
+  for(var i=0;i<120;i++) xDust.push(new EMote(x,y,0));
+  /* Two expanding rings */
+  xRings.push(new ERing(x,y,0,4.8));
+  xRings.push(new ERing(x,y,12,3.2));
+  /* Secondary slow cloud — 70 motes after 70ms */
+  setTimeout(function(){for(var j=0;j<70;j++)xDust.push(new EMote(x,y,1));},70);
+  if(!xRaf)runDust();
+}
+function runDust(){
+  xctx.clearRect(0,0,xcvs.width,xcvs.height);
+  xRings.forEach(function(r){r.step();r.render(xctx);});xRings=xRings.filter(function(r){return!r.dead;});
+  xDust.forEach(function(p){p.step();p.render(xctx);});xDust=xDust.filter(function(p){return!p.dead;});
+  if(xDust.length>0||xRings.length>0){xRaf=requestAnimationFrame(runDust);}
+  else{xctx.clearRect(0,0,xcvs.width,xcvs.height);xRaf=null;}
+}
+
+/* Init first slide invisible (gate will reveal it) */
+var e0=getEls();
+Object.keys(DISASM).forEach(function(k){if(e0[k]){e0[k].style.opacity='0';}});
+
+})();
+</script>
 <canvas class="ds-proj-xcvs" id="ds-projXcvs" aria-hidden="true"></canvas>
 
 <script>
@@ -2182,37 +2915,37 @@ var PROJECTS=[
   {n:'01',title:'Private Villa Interior',cat:'Wohnr\u00e4ume',style:'Modern Luxury',
    desc:'Eine ruhige Villa mit warmen Materialien, klaren Linien und ma\u00dfgeschneiderten Details f\u00fcr ein luxuri\u00f6ses Wohngef\u00fchl.',
    tags:['Villa','Wohnbereich','Ma\u00dfanfertigung'],
-   img:'./1.jpeg',
+   img:'/imgs/1.jpeg',
    bg:'linear-gradient(148deg,#1c1409 0%,#0d0a05 100%)',
    geo:'<rect x="175" y="94" width="150" height="124" fill="none" stroke="rgba(200,163,95,.22)" stroke-width=".9"/><rect x="192" y="108" width="116" height="96" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5"/><circle cx="250" cy="156" r="44" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5" stroke-dasharray="4,6"/>'},
   {n:'02',title:'Fine Dining Restaurant',cat:'Gastronomie',style:'Dark Elegant',
    desc:'Ein atmosph\u00e4risches Restaurantkonzept mit pr\u00e4ziser Lichtf\u00fchrung, edlen Oberfl\u00e4chen und einem klaren G\u00e4stefluss.',
    tags:['Restaurant','Licht','Atmosph\u00e4re'],
-   img:'./2.PNG',
+   img:'/imgs/2.PNG',
    bg:'linear-gradient(148deg,#0a0c18 0%,#060508 100%)',
    geo:'<circle cx="250" cy="156" r="60" fill="none" stroke="rgba(200,163,95,.2)" stroke-width=".9"/><circle cx="250" cy="156" r="42" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5" stroke-dasharray="5,7"/><circle cx="250" cy="156" r="10" fill="rgba(200,163,95,.12)" stroke="rgba(200,163,95,.32)" stroke-width=".8"/>'},
   {n:'03',title:'Boutique Retail Store',cat:'Retail',style:'Premium Commercial',
    desc:'Ein hochwertiger Store, der Markenidentit\u00e4t, Produktpr\u00e4sentation und Kundenerlebnis in einer starken Raumdramaturgie verbindet.',
    tags:['Boutique','Display','Branding'],
-   img:'./3.jpeg',
+   img:'/imgs/3.jpeg',
    bg:'linear-gradient(148deg,#160c08 0%,#0a0705 100%)',
    geo:'<rect x="190" y="106" width="120" height="100" fill="none" stroke="rgba(200,163,95,.2)" stroke-width=".9" transform="rotate(12 250 156)"/><rect x="210" y="126" width="80" height="60" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5" transform="rotate(12 250 156)"/><circle cx="250" cy="156" r="18" fill="none" stroke="rgba(200,163,95,.15)" stroke-width=".6"/>'},
   {n:'04',title:'Luxury Apartment',cat:'Wohnr\u00e4ume',style:'Warm Minimal',
    desc:'Ein elegantes Apartment mit reduzierter Formensprache, warmen Texturen und funktionaler Raumaufteilung.',
    tags:['Apartment','Minimal','Komfort'],
-   img:'./4.jpeg',
+   img:'/imgs/4.jpeg',
    bg:'linear-gradient(148deg,#0e1410 0%,#080a08 100%)',
    geo:'<line x1="175" y1="156" x2="325" y2="156" stroke="rgba(200,163,95,.22)" stroke-width=".9"/><line x1="250" y1="94" x2="250" y2="218" stroke="rgba(200,163,95,.22)" stroke-width=".9"/><rect x="222" y="128" width="56" height="56" fill="none" stroke="rgba(200,163,95,.18)" stroke-width=".7"/>'},
   {n:'05',title:'Caf\u00e9 Concept Design',cat:'Gastronomie',style:'Soft Contemporary',
    desc:'Ein modernes Caf\u00e9-Konzept mit weicher Atmosph\u00e4re, effizienter Sitzplanung und einem einpr\u00e4gsamen visuellen Charakter.',
    tags:['Caf\u00e9','Seating','Identity'],
-   img:'./5.png',
+   img:'/imgs/5.png',
    bg:'linear-gradient(148deg,#150f08 0%,#0b0805 100%)',
    geo:'<circle cx="250" cy="156" r="64" fill="none" stroke="rgba(200,163,95,.18)" stroke-width=".9"/><circle cx="250" cy="156" r="44" fill="none" stroke="rgba(200,163,95,.1)" stroke-width=".5"/><circle cx="250" cy="156" r="10" fill="rgba(200,163,95,.14)" stroke="rgba(200,163,95,.35)" stroke-width=".7"/>'},
   {n:'06',title:'Executive Office',cat:'Workspace',style:'Corporate Luxury',
    desc:'Ein repr\u00e4sentativer Arbeitsraum mit Fokus auf Produktivit\u00e4t, Eindruck, Akustik und hochwertiger Materialit\u00e4t.',
    tags:['Office','Meeting','Lounge'],
-   img:'./6.PNG',
+   img:'/imgs/6.PNG',
    bg:'linear-gradient(148deg,#080d18 0%,#050609 100%)',
    geo:'<rect x="175" y="94" width="150" height="124" fill="none" stroke="rgba(200,163,95,.2)" stroke-width=".9"/><line x1="225" y1="94" x2="225" y2="218" stroke="rgba(200,163,95,.09)" stroke-width=".4"/><line x1="275" y1="94" x2="275" y2="218" stroke="rgba(200,163,95,.09)" stroke-width=".4"/><line x1="175" y1="136" x2="325" y2="136" stroke="rgba(200,163,95,.09)" stroke-width=".4"/>'}
 ];
@@ -2280,27 +3013,18 @@ function selectProj(idx, cx, cy, autoOnly){
 function applyProject(p){
   document.getElementById('ds-projVbg').style.background=p.bg;
 
-  /* Update real project image when a node/project is selected.
-     IMPORTANT for GitHub Pages:
-     use relative paths like './1.jpeg' because the files are in the same folder as index.html.
-     Do not use '/imgs/...' unless you really have an imgs folder at the domain root. */
+  /* Update real project image when a node/project is selected */
   var imgEl=document.getElementById('ds-projVimg');
   if(imgEl&&p.img){
-    var imgPath=p.img;
     imgEl.classList.add('ds-img-loading');
     var nextImg=new Image();
     nextImg.onload=function(){
-      imgEl.src=imgPath;
+      imgEl.src=p.img;
       imgEl.alt=p.title+' project image';
       requestAnimationFrame(function(){imgEl.classList.remove('ds-img-loading');});
     };
-    nextImg.onerror=function(){
-      console.warn('Project image failed to load:',imgPath);
-      imgEl.src=imgPath;
-      imgEl.alt=p.title+' project image';
-      requestAnimationFrame(function(){imgEl.classList.remove('ds-img-loading');});
-    };
-    nextImg.src=imgPath;
+    nextImg.onerror=function(){imgEl.classList.remove('ds-img-loading');};
+    nextImg.src=p.img;
   }
 
   document.getElementById('ds-projVnum').textContent=p.n;
